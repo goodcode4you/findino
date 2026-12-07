@@ -37,7 +37,7 @@ h1{font-size:clamp(52px,9vw,88px);color:#ff3b6b;-webkit-text-stroke:3px var(--li
 <body>
 
 <style>
-.menu{min-height:100%;padding:16px max(5vw,16px) 36px;max-width:1120px;margin:0 auto}
+.menu{position:relative;min-height:100%;padding:16px max(5vw,16px) 36px;max-width:1120px;margin:0 auto}
 .top{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,3vw,28px);align-items:center;margin:6px 0 10px}
 .hero .fx{width:clamp(110px,20vw,180px)}
@@ -74,7 +74,36 @@ h2{font-size:24px;margin:24px 0 10px;line-height:1.1}
 #mine{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .newP{display:grid;place-items:center;min-height:190px;border:4px dashed currentColor;background:transparent;box-shadow:none;font-size:20px;font-weight:800;opacity:.85}
 .note{font-size:14px;opacity:.75;margin-top:22px}
-@media (max-width:560px){.storyB{grid-template-columns:1fr}.storyB .art{justify-content:center}}
+@media (max-width:600px){
+.menu{padding:10px 12px 28px}
+.top{position:absolute;top:10px;right:12px;gap:6px}
+.top .pill{min-height:40px;padding:4px 12px;font-size:14px}
+.hero{grid-template-columns:58px minmax(0,1fr);gap:10px;margin:0 0 4px;padding-top:50px}
+.hero .fx{width:58px}
+h1{font-size:46px!important;text-shadow:3px 3px 0 var(--line)!important}
+.say{display:none}
+h2{font-size:21px;margin:14px 0 8px}
+.ages{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.age{padding-bottom:6px;border-radius:16px}
+.age .cb{height:24px;padding:0 8px;gap:3px}
+.age .cb i{width:7px;height:7px;border-width:2px}
+.age b{font-size:19px;padding:4px 8px 0}
+.age span{font-size:12px;padding:0 8px;line-height:1.2}
+.age span+span{display:none}
+.who{margin-top:10px}
+.seg button{min-height:38px;padding:4px 14px}
+.worlds{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#mine{grid-template-columns:repeat(2,minmax(0,1fr))}
+.world{padding:4px 4px 6px;border-radius:14px}
+.world svg.scene{border-radius:10px}
+.world b{font-size:15px;padding:4px 2px 0}
+.world b em{display:none}
+.newP{min-height:110px;font-size:16px}
+.storyB{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 14px}
+.storyB .art .fx{width:52px}.storyB .art .wu{width:38px;margin-bottom:26px}
+.storyB b{font-size:22px}.storyB p{font-size:14px;margin:2px 0 6px}
+.note{display:none}
+}
 </style>
 <div id="menu" class="menu">
   <div class="top">
@@ -97,10 +126,10 @@ h2{font-size:24px;margin:24px 0 10px;line-height:1.1}
       <input id="n2" maxlength="12" aria-label="Name von Spieler 2" style="--c:#2f7de1" placeholder="Blau">
     </div>
   </div>
+  <h2>Welt wählen und los</h2>
+  <div class="worlds" id="worlds"></div>
   <h2>Die Geschichte</h2>
   <button class="storyB" id="storyB"></button>
-  <h2>Freies Spiel</h2>
-  <div class="worlds" id="worlds"></div>
   <h2>Eigene Rätsel</h2>
   <div class="worlds" id="mine"></div>
   <p class="note">Prototyp: Jedes Suchbild im freien Spiel wird neu zusammengesetzt, es gibt also unendlich viele Runden.</p>
@@ -383,18 +412,18 @@ wusel:{z:'any',a:0,d:[0,0],h:[210],s:70,l:97,de:'Wusel',fr:'Wusel',en:'Wusel',dd
 /* ---------- Welten ---------- */
 const tufts=(pts,c)=>`<path d="${pts.map(([x,y])=>`M${x} ${y}q-1-5-4-7M${x} ${y}q0-6 1-8M${x} ${y}q2-4 5-5`).join('')}" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/>`;
 const THEMES={
-farm:{name:'Bauernhof',c:'#2fae62',types:['chicken','pig','flower','tree','barn','sun','cloud','fence'],z:{sky:[25,115],ground:[150,285],any:[25,285]},
+farm:{name:'Bauernhof',c:'#2fae62',types:['chicken','pig','flower','tree','barn','sun','cloud','fence'],z:{sky:[25,115],ground:[168,285],any:[25,285]},
  bg:p=>`<defs><linearGradient id="${p}g" x2="0" y2="1"><stop offset="0" stop-color="#4fb8ff"/><stop offset="1" stop-color="#c4ecff"/></linearGradient></defs><rect width="400" height="300" fill="url(#${p}g)"/>
 <g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M-5 150Q100 112 210 142T405 132V305H-5Z" fill="#a8ea6e"/>
-${[[34,140,7],[46,137,9],[146,128,7],[158,125,9],[170,129,6],[318,134,8],[330,131,10],[344,135,7]].map(([x,y,r])=>`<path d="M${x-1} ${y+r-1}v5h2v-5Z" fill="#a0622e" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r}" fill="#4fbf3e" stroke-width="1.5"/><path d="M${x+r*.2} ${y+r*.9}a${r} ${r} 0 0 0 ${r*.75} ${-r*.7}" fill="none" stroke="#2f9a2a" stroke-width="1.6"/>`).join('')}
-<path d="M232 133V121H252V133Z" fill="#fff1c9" stroke-width="1.4"/><path d="M229 122L242 113L255 122Z" fill="#ff4b3e" stroke-width="1.4"/><path d="M240 133V127H244V133Z" fill="#2a2a6a" stroke-width="1"/>
+${[[34,135,7],[46,131,9],[146,124,7],[158,122,9],[170,128,6],[318,148,8],[330,144,10],[344,145,7]].map(([x,y,r])=>`<path d="M${x-1} ${y+r-1}v5h2v-5Z" fill="#a0622e" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r}" fill="#4fbf3e" stroke-width="1.5"/><path d="M${x+r*.2} ${y+r*.9}a${r} ${r} 0 0 0 ${r*.75} ${-r*.7}" fill="none" stroke="#2f9a2a" stroke-width="1.6"/>`).join('')}
+<path d="M232 151V138H252V151Z" fill="#fff1c9" stroke-width="1.4"/><path d="M229 139L242 130L255 139Z" fill="#ff4b3e" stroke-width="1.4"/><path d="M240 151V145H244V151Z" fill="#2a2a6a" stroke-width="1"/>
 <path d="M-5 186Q120 158 240 183T405 173V305H-5Z" fill="#6fd147"/></g>
 <path d="M-5 222Q140 200 260 218T405 210V305H-5Z" fill="#5cc23f"/>
 <g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M172 305Q190 232 226 186L246 186Q222 240 252 305Z" fill="#ffd27a"/></g><path d="M174 303Q191 233 227 187L232 187Q206 238 199 303Z" fill="#e8b55a"/>
 ${[[205,250,3,2],[220,282,2.6,1.8],[236,214,2,1.4],[228,236,1.8,1.3]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#d9a04a" stroke="${INK}" stroke-width=".8"/>`).join('')}
 ${tufts([[30,200],[92,232],[140,212],[290,205],[350,226],[380,196],[60,268],[320,276],[150,290]],'#2f8a2a')}
 ${[[20,236,'#fff'],[118,256,'#ff4fa1'],[272,248,'#fff'],[368,262,'#ffd400'],[84,288,'#ff4fa1']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${c}" stroke="${INK}" stroke-width=".8"/>`).join('')}`},
-sea:{name:'Unterwasser',c:'#1e8fd0',types:['fish','starfish','crab','shell','seaweed','jelly'],z:{sky:[25,215],ground:[215,288],any:[25,215]},
+sea:{name:'Unterwasser',c:'#1e8fd0',types:['fish','starfish','crab','shell','seaweed','jelly'],z:{sky:[25,215],ground:[240,288],any:[25,215]},
  bg:p=>{const r=rnd(7);return `<defs><linearGradient id="${p}g" x2="0" y2="1"><stop offset="0" stop-color="#3ccaf4"/><stop offset="1" stop-color="#0a5aa4"/></linearGradient></defs><rect width="400" height="300" fill="url(#${p}g)"/>
 <path d="M60 0h40L40 300H-20ZM220 0h30L200 300h-60ZM330 0h25L330 300h-50Z" fill="#fff" opacity=".09"/>
 <path d="M-5 250Q20 196 52 226Q70 200 98 228Q112 214 128 236V260H-5Z" fill="#0b6aa6" opacity=".6"/><path d="M290 250Q312 206 340 228Q362 196 405 222V260H290Z" fill="#0b6aa6" opacity=".6"/>
@@ -403,7 +432,7 @@ ${rep(16,()=>`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*215).toFixed(0)}" 
 <g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M-5 248Q110 232 210 250T405 242V305H-5Z" fill="#ffe08a"/></g><path d="M-5 274Q140 260 260 274T405 270V305H-5Z" fill="#f2c766"/>
 <path d="M40 262q8-3 16 0M120 280q8-3 16 0M250 262q8-3 16 0M330 284q8-3 16 0M190 292q8-3 16 0" fill="none" stroke="#d9a94a" stroke-width="1.4" stroke-linecap="round"/>
 ${[[70,276,3,2],[288,286,2.6,1.8],[172,262,2,1.5],[360,258,2.2,1.6]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#c9a25a" stroke="${INK}" stroke-width=".8"/>`).join('')}`}},
-space:{name:'Weltraum',c:'#6d4bd8',types:['planet','rocket','star','moon','ufo','alien','comet'],z:{sky:[25,240],ground:[235,288],any:[25,240]},
+space:{name:'Weltraum',c:'#6d4bd8',types:['planet','rocket','star','moon','ufo','alien','comet'],z:{sky:[25,240],ground:[252,288],any:[25,240]},
  bg:p=>{const r=rnd(42);return `<defs><linearGradient id="${p}g" x2="0" y2="1"><stop offset="0" stop-color="#170e4a"/><stop offset="1" stop-color="#4a2492"/></linearGradient></defs><rect width="400" height="300" fill="url(#${p}g)"/>
 <ellipse cx="300" cy="90" rx="140" ry="58" fill="#ff5fd2" opacity=".14"/><ellipse cx="90" cy="170" rx="120" ry="46" fill="#5fd0ff" opacity=".12"/>
 ${rep(70,()=>`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*245).toFixed(0)}" r="${(.4+r()*1).toFixed(1)}" fill="#fff" opacity="${(.35+r()*.6).toFixed(2)}"/>`)}
@@ -560,8 +589,7 @@ let ai=null,aiState='idle',aiDenied=false,aiGone=false,aiLangs=null;
 const LTAG={de:'de-DE',fr:'fr-FR',en:'en-GB'};
 try{const u=window.claude&&window.claude.use;if(u)Promise.resolve(u('tts')).then(t=>{if(!t)return;ai=t;try{t.languages&&t.languages().then(l=>{aiLangs=l}).catch(()=>{})}catch(e){}try{t.onState(e=>{aiState=e.state;$$('.mute').forEach(b=>{b.classList.toggle('talking',e.state!=='idle');b.setAttribute('aria-label',e.state!=='idle'?'Vorlesen stoppen':'Ton an oder aus')});if(e.reason==='not_granted')aiDenied=true;if(e.reason==='unavailable')aiGone=true})}catch(e){}}).catch(()=>{})}catch(e){}
 /* In der Android-App (Capacitor): Sprachausgabe von Android über das Plugin TextToSpeech */
-const NT=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return C.registerPlugin('TextToSpeech')}catch(e){}return null})();
-let ntTok=0;
+let NT=null,ntTok=0,ntErr='',ntApp=null;
 const aiOn=()=>ai&&!aiGone&&S.set.engine!=='device'&&!(aiLangs&&!aiLangs.some(l=>l.toLowerCase().startsWith('de')));
 function speak(parts){
   if(S.set.mute||!S.set.voice||aiDenied)return;
@@ -569,7 +597,8 @@ function speak(parts){
     const my=++ntTok;
     (async()=>{try{await NT.stop()}catch(e){}
       for(const p of parts){if(my!==ntTok)break;if(!p.t)continue;
-        try{await NT.speak({text:p.t,lang:LTAG[p.l||'de'],rate:S.set.rate+.05,pitch:1.05,volume:1,category:'ambient'})}catch(e){break}}})();
+        const o={text:p.t,lang:LTAG[p.l||'de'],rate:S.set.rate+.05,pitch:1.05,volume:1};
+        try{await NT.speak(o);ntErr=''}catch(e){try{delete o.lang;await NT.speak(o);ntErr=''}catch(e2){ntErr=String((e2&&e2.message)||e2);break}}}})();
     return;
   }
   if(aiOn()){
@@ -801,7 +830,7 @@ function parentBox(){
   <label for="sVoice">Vorlesen<input type="checkbox" id="sVoice" ${S.set.voice?'checked':''}></label>
   ${ai&&!aiGone?`<label for="sEng">Sprecher<select id="sEng"><option value="ai" ${S.set.engine!=='device'?'selected':''}>KI-Stimme von Claude</option><option value="device" ${S.set.engine==='device'?'selected':''}>Stimme des Geräts</option></select></label>`:''}
   ${aiOn()?`<label for="sAi">KI-Stimme<select id="sAi">${[['','Automatisch: deutsche Stimme (empfohlen)'],['airy','Hell und luftig'],['buttery','Warm und weich'],['rounded','Rund und ruhig'],['glassy','Klar und frisch']].map(([v,t])=>`<option value="${v}" ${S.set.ai===v?'selected':''}>${t}</option>`).join('')}</select></label><p class="hintx">«Automatisch» wählt eine Stimme, die Deutsch als eigene Sprache spricht. Die vier benannten Stimmen sind englische Stimmen und klingen auf Deutsch mit Akzent. Klingt es trotzdem nicht gut, wähle oben «Stimme des Geräts»: In Edge klingen die Stimmen mit «Natural» im Namen sehr natürlich.</p>`:S.set.engine==='device'?'':`<p class="hintx">Die KI-Stimme ist hier nicht verfügbar (z. B. in Safari, Firefox oder der Claude-App). Dann spricht Fips mit der Stimme des Geräts.</p>`}
-  ${aiOn()?'':NT?'<p class="hintx">Fips spricht mit der Sprachausgabe von Android. Klingt sie falsch, lässt sich in den Android-Einstellungen unter «Sprachausgabe» eine deutsche Stimme laden.</p>':!HAS_TTS?'<p class="hintx">Dieser Browser kann keine Texte vorlesen.</p>':de.length?`<label for="sVname">Stimme<select id="sVname"><option value="">Automatisch${best?' ('+esc(best.name)+')':''}</option>${de.map(v=>`<option value="${esc(v.name)}" ${S.set.vname===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`:'<p class="hintx">Auf diesem Gerät ist keine deutsche Stimme installiert. Fips spricht erst, wenn eine da ist. In den Systemeinstellungen unter Sprache bzw. Bedienungshilfen lässt sich eine deutsche Stimme hinzufügen.</p>'}
+  ${aiOn()?'':NT?'<p class="hintx" id="ntStat">Sprachausgabe von Android: wird geprüft …</p><button type="button" class="pill" id="ntInst">Deutsche Stimme installieren</button>':window.Capacitor?'<p class="hintx">Die Sprachausgabe von Android konnte nicht geladen werden.</p>':!HAS_TTS?'<p class="hintx">Dieser Browser kann keine Texte vorlesen.</p>':de.length?`<label for="sVname">Stimme<select id="sVname"><option value="">Automatisch${best?' ('+esc(best.name)+')':''}</option>${de.map(v=>`<option value="${esc(v.name)}" ${S.set.vname===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`:'<p class="hintx">Auf diesem Gerät ist keine deutsche Stimme installiert. Fips spricht erst, wenn eine da ist. In den Systemeinstellungen unter Sprache bzw. Bedienungshilfen lässt sich eine deutsche Stimme hinzufügen.</p>'}
   <label for="sRate">Sprechtempo<select id="sRate"><option value=".85" ${S.set.rate<.9?'selected':''}>Ruhig</option><option value=".95" ${S.set.rate>=.9&&S.set.rate<1?'selected':''}>Normal</option><option value="1.05" ${S.set.rate>=1?'selected':''}>Flott</option></select></label>
   ${aiOn()?'':'<p class="hintx">Am natürlichsten klingen Gerätestimmen mit «Natural», «Premium» oder «Google» im Namen.</p>'}
   <button type="button" class="pill" id="testV">Probe hören</button>
@@ -816,6 +845,7 @@ function parentBox(){
   <button type="button" class="pill" id="resetB">Sticker-Album leeren</button>
   <button type="button" class="pill" id="resetS">Geschichte neu beginnen</button></div>
   <div class="row"><button class="pill go" data-act="close">Fertig</button></div>`);
+  ntStatus();
 }
 function pauseBox(){
   box(`<div class="big">${fox(true)}</div><h3>Fips macht Pause</h3><p>Für heute sind alle Suchbilder gespielt. Morgen gibt es neue!</p><div class="row"><button class="pill" data-act="unlock">Eltern: freischalten</button><button class="pill go" data-act="menu">Zum Menü</button></div>`);
@@ -877,13 +907,31 @@ $('#box').addEventListener('change',e=>{
 });
 $('#box').addEventListener('click',e=>{
   const t=e.target;
+  if(t.id==='ntInst'&&NT){NT.openInstall().catch(e=>{ntErr=String((e&&e.message)||e);ntStatus()})}
   if(t.id==='testV'){const was=S.set.mute;S.set.mute=false;speak([{t:'Hallo, ich bin Fips, der Detektiv-Fuchs. Findest du alle Unterschiede?',l:'de'}].concat(S.set.learn?[{t:'Auf '+(S.set.learn==='fr'?'Französisch':'Englisch')+' heisst Fuchs:',l:'de'},{t:S.set.learn==='fr'?'le renard':'the fox',l:S.set.learn}]:[]));S.set.mute=was}
   if(t.id==='resetB'||t.id==='resetS'){if(t.dataset.sure){if(t.id==='resetB')S.stickers=[];else S.story=0;save();t.textContent='Erledigt';t.disabled=true}else{t.dataset.sure=1;t.textContent='Wirklich? Nochmals tippen'}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden){e.preventDefault();closeBox()}});
 
-/* ---------- Android: Zurück-Taste ---------- */
-try{if(NT){const App=window.Capacitor.registerPlugin('App');App.addListener('backButton',()=>{if(!$('#ov').hidden){closeBox();return}if(screen!=='menu'){hush();show(screen==='game'&&st.mode==='story'?'story':'menu')}else App.exitApp()})}}catch(e){}
+/* ---------- Android-App: Capacitor laden, Sprachausgabe und Zurück-Taste ---------- */
+function nativeInit(){
+  try{
+    const C=window.Capacitor;if(!C)return;
+    const native=C.isNativePlatform?C.isNativePlatform():(C.getPlatform&&C.getPlatform()!=='web');if(!native)return;
+    const reg=C.registerPlugin||(window.capacitorExports&&window.capacitorExports.registerPlugin);
+    NT=(C.Plugins&&C.Plugins.TextToSpeech)||(reg?reg('TextToSpeech'):null);
+    ntApp=(C.Plugins&&C.Plugins.App)||(reg?reg('App'):null);
+    if(ntApp)ntApp.addListener('backButton',()=>{if(!$('#ov').hidden){closeBox();return}if(screen!=='menu'){hush();show(screen==='game'&&st.mode==='story'?'story':'menu')}else ntApp.exitApp()});
+  }catch(e){ntErr=String(e)}
+}
+async function ntStatus(){
+  const el=$('#ntStat');if(!el||!NT)return;
+  let t='Sprachausgabe von Android ist bereit.';
+  try{const r=await NT.isLanguageSupported({lang:'de-DE'});t=r&&r.supported?'Deutsche Stimme ist bereit.':'Auf diesem Handy fehlt die deutsche Stimme. Tippe auf «Deutsche Stimme installieren».'}catch(e){}
+  if(ntErr)t+=' Letzter Fehler: '+ntErr;
+  el.textContent=t;
+}
+if(window.Capacitor){const sc=document.createElement('script');sc.src='capacitor.js';sc.onload=sc.onerror=nativeInit;document.head.appendChild(sc)}
 
 /* ---------- Start ---------- */
 $('#heroFox').innerHTML=fox();$$('.barFox').forEach(el=>el.innerHTML=fox());muteIcon();

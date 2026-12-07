@@ -26,6 +26,9 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm install
 
+      - name: Capacitor-Bibliothek für die Seite bereitstellen
+        run: cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js
+
       - name: Android-Projekt anlegen
         run: npx cap add android
 
