@@ -1,0 +1,8 @@
+{
+  "appId": "ch.findino.app",
+  "appName": "Findino",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffd23f"
+  }
+}
