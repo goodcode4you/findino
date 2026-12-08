@@ -105,7 +105,7 @@ for lv in cfg:
             ys, xs = np.nonzero(m); n = len(xs)
             qx0, qx1 = np.percentile(xs, [3, 97]) + x0; qy0, qy1 = np.percentile(ys, [3, 97]) + y0
             cx, cy = (qx0 + qx1) / 2, (qy0 + qy1) / 2; r = max(qx1 - qx0, qy1 - qy0) / 2 * 1.1
-            diffs.append({'x': round(cx, 1), 'y': round(cy, 1), 'r': round(max(r, W * 0.035), 1), 'text': d['text'], 'op': 'remove'})
+            diffs.append({'x': round(cx, 1), 'y': round(cy, 1), 'r': round(min(max(r, W * 0.035), W * 0.11), 1), 'text': d['text'], 'op': 'remove'})
             print(f'✓ {lv["id"]}: {d["text"]} ({n} Pixel entfernt)'); continue
         nh = np.full_like(h, ch['hue']) if 'hue' in ch else h + ch.get('shift', 0)
         ns = np.clip(s * ch.get('satMul', 1) if 'sat' not in ch else np.full_like(s, ch['sat']), 0, 1)
@@ -122,7 +122,7 @@ for lv in cfg:
         qy0, qy1 = np.percentile(ys, [3, 97]) + y0
         cx, cy = (qx0 + qx1) / 2, (qy0 + qy1) / 2
         r = max(qx1 - qx0, qy1 - qy0) / 2 * 1.1
-        diffs.append({'x': round(cx, 1), 'y': round(cy, 1), 'r': round(max(r, W * 0.035), 1), 'text': d['text'], 'op': d.get('op', 'color')})
+        diffs.append({'x': round(cx, 1), 'y': round(cy, 1), 'r': round(min(max(r, W * 0.035), W * 0.11), 1), 'text': d['text'], 'op': d.get('op', 'color')})
         print(f'✓ {lv["id"]}: {d["text"]} ({n} Pixel, Mitte {cx:.0f}/{cy:.0f}, Radius {r:.0f})')
     Image.fromarray((a * 255).round().astype(np.uint8)).save(f'{OUT}/{lv["id"]}_a.jpg', quality=86, optimize=True)
     Image.fromarray((np.clip(b, 0, 1) * 255).round().astype(np.uint8)).save(f'{OUT}/{lv["id"]}_b.jpg', quality=86, optimize=True)

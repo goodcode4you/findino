@@ -14,7 +14,7 @@
    {
     "x": 453.5,
     "y": 141.5,
-    "r": 157.9,
+    "r": 140.8,
     "text": "Die Äpfel sind gelb.",
     "op": "color"
    },
@@ -35,7 +35,7 @@
    {
     "x": 134.5,
     "y": 189.5,
-    "r": 160.0,
+    "r": 140.8,
     "text": "Die Scheune ist blau.",
     "op": "color"
    },
@@ -385,7 +385,7 @@
    {
     "x": 215.0,
     "y": 132.5,
-    "r": 177.1,
+    "r": 140.8,
     "text": "Die Schildkröte ist blau.",
     "op": "color"
    },
@@ -639,7 +639,7 @@
    {
     "x": 781.5,
     "y": 481.5,
-    "r": 144.6,
+    "r": 140.8,
     "text": "Das Marsmännchen ist blau.",
     "op": "color"
    },
@@ -724,6 +724,538 @@
     "y": 534.5,
     "r": 44.8,
     "text": "Die Fahne ist rot.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "hof2",
+  "name": "Gemüsegarten",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/hof2_a.jpg",
+  "b": "levels/hof2_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 158.0,
+    "y": 598.0,
+    "r": 119.9,
+    "text": "Die Kürbisse sind grün.",
+    "op": "color"
+   },
+   {
+    "x": 841.0,
+    "y": 309.0,
+    "r": 125.4,
+    "text": "Die Tomaten sind gelb.",
+    "op": "color"
+   },
+   {
+    "x": 219.5,
+    "y": 148.0,
+    "r": 126.0,
+    "text": "Das Dach ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 662.0,
+    "y": 413.0,
+    "r": 44.8,
+    "text": "Die Giesskanne ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 1095.5,
+    "y": 338.0,
+    "r": 44.8,
+    "text": "Die Hose der Vogelscheuche ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 844.5,
+    "y": 94.0,
+    "r": 83.1,
+    "text": "Eine Wolke fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "alp2",
+  "name": "Wochenmarkt",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/alp2_a.jpg",
+  "b": "levels/alp2_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 685.5,
+    "y": 688.0,
+    "r": 44.8,
+    "text": "Die Tomaten sind gelb.",
+    "op": "color"
+   },
+   {
+    "x": 578.0,
+    "y": 341.6,
+    "r": 44.8,
+    "text": "Ein Ballon ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 961.7,
+    "y": 449.5,
+    "r": 44.8,
+    "text": "Das Buch der Eule ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 236.5,
+    "y": 362.5,
+    "r": 131.5,
+    "text": "Ein Sonnendach ist grün gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 961.0,
+    "y": 354.5,
+    "r": 83.6,
+    "text": "Ein Sonnendach ist orange gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 522.0,
+    "y": 536.5,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 832.0,
+    "y": 642.5,
+    "r": 44.8,
+    "text": "Die Karotten sind lila.",
+    "op": "color"
+   },
+   {
+    "x": 944.3,
+    "y": 666.5,
+    "r": 51.3,
+    "text": "Die Kohlköpfe sind rot.",
+    "op": "color"
+   },
+   {
+    "x": 437.5,
+    "y": 46.5,
+    "r": 64.4,
+    "text": "Eine Wolke fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "meer3",
+  "name": "Am Strand",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/meer3_a.jpg",
+  "b": "levels/meer3_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 425.5,
+    "y": 591.5,
+    "r": 67.6,
+    "text": "Der Fisch ist gelb.",
+    "op": "color"
+   },
+   {
+    "x": 145.5,
+    "y": 264.5,
+    "r": 44.8,
+    "text": "Der Eimer ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 307.0,
+    "y": 463.5,
+    "r": 102.3,
+    "text": "Die Schildkröte ist orange.",
+    "op": "color"
+   },
+   {
+    "x": 157.5,
+    "y": 593.5,
+    "r": 74.2,
+    "text": "Das Seepferdchen ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 547.5,
+    "y": 162.5,
+    "r": 51.2,
+    "text": "Der Leuchtturm ist blau gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 383.0,
+    "y": 92.5,
+    "r": 84.7,
+    "text": "Eine Wolke fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "all3",
+  "name": "Mond-Picknick",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/all3_a.jpg",
+  "b": "levels/all3_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 890.0,
+    "y": 121.0,
+    "r": 57.2,
+    "text": "Der rote Planet fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 333.5,
+    "y": 390.0,
+    "r": 107.8,
+    "text": "Die Rakete ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 818.0,
+    "y": 463.0,
+    "r": 64.9,
+    "text": "Die Äpfel sind gelb.",
+    "op": "color"
+   },
+   {
+    "x": 451.0,
+    "y": 179.5,
+    "r": 44.8,
+    "text": "Die Sternschnuppe ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 1105.0,
+    "y": 147.6,
+    "r": 50.6,
+    "text": "Die Ufo-Kuppel ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 628.0,
+    "y": 283.0,
+    "r": 51.7,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "meer4",
+  "name": "Versunkene Stadt",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/meer4_a.jpg",
+  "b": "levels/meer4_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 944.0,
+    "y": 119.0,
+    "r": 84.7,
+    "text": "Der Tintenfisch ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 753.6,
+    "y": 338.5,
+    "r": 44.8,
+    "text": "Der Kugelfisch ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 425.0,
+    "y": 660.5,
+    "r": 79.2,
+    "text": "Der Hummer ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 327.5,
+    "y": 595.5,
+    "r": 44.8,
+    "text": "Die kleine Krabbe ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 1116.5,
+    "y": 107.0,
+    "r": 44.8,
+    "text": "Ein Seestern ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 189.0,
+    "y": 414.1,
+    "r": 93.6,
+    "text": "Die Seeschlange ist grün gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 1100.0,
+    "y": 207.5,
+    "r": 44.8,
+    "text": "Eine Qualle fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 519.5,
+    "y": 419.5,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 82.5,
+    "y": 600.5,
+    "r": 69.9,
+    "text": "Die Koralle ist gelb.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "all4",
+  "name": "Raumstation",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/all4_a.jpg",
+  "b": "levels/all4_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 412.5,
+    "y": 369.0,
+    "r": 44.8,
+    "text": "Der Teddy ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 731.0,
+    "y": 299.9,
+    "r": 73.6,
+    "text": "Die roten Äpfel sind grün.",
+    "op": "color"
+   },
+   {
+    "x": 720.5,
+    "y": 307.0,
+    "r": 49.5,
+    "text": "Das schwebende Männchen ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 1002.0,
+    "y": 385.0,
+    "r": 49.5,
+    "text": "Das sitzende Männchen ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 943.5,
+    "y": 613.0,
+    "r": 44.8,
+    "text": "Der Blumentopf ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 574.4,
+    "y": 413.5,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 946.5,
+    "y": 666.5,
+    "r": 44.8,
+    "text": "Der Schraubenzieher ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 216.5,
+    "y": 206.5,
+    "r": 96.3,
+    "text": "Das Pflanzenlicht ist gelb.",
+    "op": "color"
+   },
+   {
+    "x": 1042.8,
+    "y": 60.0,
+    "r": 44.8,
+    "text": "Der Ringplanet fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "alp3",
+  "name": "Winter auf der Alp",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/alp3_a.jpg",
+  "b": "levels/alp3_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 473.5,
+    "y": 471.5,
+    "r": 73.2,
+    "text": "Der Schal ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 647.6,
+    "y": 414.5,
+    "r": 44.8,
+    "text": "Die Nase vom Schneemann ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 691.5,
+    "y": 349.0,
+    "r": 45.7,
+    "text": "Die Mütze vom Schneemann ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 897.5,
+    "y": 507.0,
+    "r": 44.8,
+    "text": "Der Vogel hat eine blaue Brust.",
+    "op": "color"
+   },
+   {
+    "x": 841.5,
+    "y": 614.0,
+    "r": 140.8,
+    "text": "Der Schlitten ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 843.5,
+    "y": 95.0,
+    "r": 105.0,
+    "text": "Die Wolke fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "alp4",
+  "name": "Jahrmarkt",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/alp4_a.jpg",
+  "b": "levels/alp4_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 874.0,
+    "y": 457.5,
+    "r": 55.0,
+    "text": "Die Lokomotive ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 1018.5,
+    "y": 559.4,
+    "r": 44.8,
+    "text": "Das Akkordeon ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 573.0,
+    "y": 326.0,
+    "r": 107.8,
+    "text": "Ein Sonnendach ist grün gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 214.0,
+    "y": 440.0,
+    "r": 44.8,
+    "text": "Die rosa Zuckerwatte ist gelb.",
+    "op": "color"
+   },
+   {
+    "x": 522.5,
+    "y": 537.0,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 188.0,
+    "y": 641.0,
+    "r": 84.7,
+    "text": "Die Bank ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 1064.0,
+    "y": 185.0,
+    "r": 75.9,
+    "text": "Das Karussell hat ein blaues Dach.",
+    "op": "color"
+   },
+   {
+    "x": 818.5,
+    "y": 292.1,
+    "r": 44.8,
+    "text": "Die grünen Ballone sind lila.",
+    "op": "color"
+   },
+   {
+    "x": 723.5,
+    "y": 646.1,
+    "r": 57.8,
+    "text": "Der Koffer ist rot.",
     "op": "color"
    }
   ]
