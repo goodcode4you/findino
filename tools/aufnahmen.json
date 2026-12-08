@@ -1,0 +1,226 @@
+{
+ "stimme": "Andy - High Pitch, Fantasy & Gaming (hiRIE2rUsBxDiYaYgOk2)",
+ "modell": "eleven_v4",
+ "einzeln": {
+  "hello": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/SujIyKGhz8lfifPts0cP/kBzeCogdIBzRNEUjL05q/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=Wln4ySQJAHCC7F9PdnrClMv-giw=",
+  "start_mini": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/hQ7vZGwTOJ7LCzQTXypb/9OqfmBZzJKMyKCXoa9bK/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=j1u2ibU5AbuiLJiKPizlL_8zAYQ=",
+  "start_kids": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/HSHf4TbS8KCNX28PtFHl/hT7IgQK5CeBDJZTtNnUf/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=yJYIZNZ_n3K7L95I-5ra-wE49q0=",
+  "start_profi": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/mBlw6KfOFixwKkvu22Vl/uw6kpVVg2r8h6Bl4gcnU/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=lnpHbExFQfBjnzKArN7sakUG1UA=",
+  "start_pro": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/CcH96bOdrhESIuHHiA4e/jADUbNk4575iQoIt1GPK/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=HnzawX2XUn4yqWxRtPpVoMMWtlI=",
+  "start_any": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/Ius5MqxUtVJyG7n3ColX/xqNUdbpa2eHUSfLldVxE/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=Si04LYne06CxkY0m-yTVWhN_TKo=",
+  "p0": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/HppPkRsh8obR4zS6rS8T/9L8CTzkLSYzeH3JBzQMh/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=Tc78EyvLvFLU47cX1arYilnThcQ=",
+  "p1": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/qWyIovjKq2T0yYp5W2lp/eDceQheDgJVUxlfzqPfl/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=qXtT6Ac3NoxQNTQC-7cSEd2_70Y=",
+  "p2": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/0xSco7KGC0Zgle3Q0yru/XNHONFZceHSLwR1UYOGP/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=92Juh_vyMU7SiXYFBLdFVR3dZXk=",
+  "p3": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/bLMvpeR8MggB8jYoRAYM/Kpz2r7eGKoAdiAb2prZK/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=NoMa7RyW0xmrSwa_HNYXR5vMvu0=",
+  "p4": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/A5PByNYEVwf3RAbBkvrA/zXvUebCqnLlzWUSG4tWP/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=T9WWdywkQwk3HgJi3kkB4BeQ4GM=",
+  "p5": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/d7ciQePS1L9EVJ9D7zLD/h3Z4HiHxQcVY0LwoqFcf/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=EDf-hqW3x0KGJ8nfmCJTxM34j0A=",
+  "p6": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/qfYNxNPWs0xfkq1SYURy/Tx82WyGpJ293a8DLg67y/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=xl-7b_Yj9BazX4N4PTSmCUckw2c=",
+  "op_remove": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/BO88AEYZsjEvX0qZwyhY/KaJ5k7lQEJdFaBCLpPBE/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=gf983lf-8hVWsGRAP_Oi3RH4nhU=",
+  "op_color": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/ZO6mtMD7J8qK38N1ant4/IipZMgZc5YVKEvNNThzg/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=DSlPZb90njMj1CDhYFIy1QBp6ek=",
+  "op_flip": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/sDV3wclS3v4Mb5F1hJAv/7K22bjIDg6kV2jUzI9kW/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=HYAaXj_ilRzaqV-ekHkxp9us2Cc=",
+  "op_size": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/l6u9MJLGmWN2Ze0gVA9y/LowFynBOB3m2TlZ23nLQ/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=i6sCc3IoZV6kWGePPmSrlpMWj2o=",
+  "op_rotate": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/CpYbggSsIeePIuVQPoeN/pjUGUfblS6Hfm9EZ5RF4/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=c04ed41AMmxSOIfyJplp884PNaY=",
+  "op_detail": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/LtGK5ATE6hbQQNLj0VW2/rkpVKLXnJOmEXhAcdr8w/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=XwqteLUA5G3Jf_RZYBNbB4UlG-o=",
+  "left_1": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/b4PnZLGVSojA5JlKQdl9/vAeKfwNiTRON2c1XJY48/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=nH-Wp0P_tnkfkbR765W9J7eJMsk=",
+  "miss0": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/ZZYFiuadFPZEHDCVLgId/XWUA662R5bi3kSe2RPYD/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=IV6bG7BVHRmv2trBc-uoEEmdwXo=",
+  "miss1": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/U0jTbXgNMOiq3pRt25Te/QsmtHQVvEYzQWqDzRnCO/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=s-FlG3GENI2cVU_9CtyXp3ThylI=",
+  "miss2": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/TxfCy1ZCOTPmvQsZf9K8/Sz7JHvaexBMOpf7IhzzL/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=_EkMuPL5Shage2v2T_iVqHb_G4U=",
+  "miss_pen": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/rO59k1NpE9rlUdqVFepK/uxYQA8fr3kJVz3w6jaU4/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=yav1Jfy43SNbl9TglXG3Z2AXg6k="
+ },
+ "gebuendelt": {
+  "B2": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/rFvXqjTICtwOwX1byvtt/70A5LOiA4pTgbRu82w7X/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=l1o8Fbee92C-cIid0nlTJFvBYYg=",
+   "ids": [
+    "left_2",
+    "left_3",
+    "left_4",
+    "left_5",
+    "left_6",
+    "left_7",
+    "left_8",
+    "left_9",
+    "left_10",
+    "left_11",
+    "left_12"
+   ],
+   "mode": "silence",
+   "cuts": [
+    1.04,
+    2.42,
+    3.62,
+    4.76,
+    6.04,
+    7.16,
+    8.3,
+    9.32,
+    10.48,
+    11.6
+   ]
+  },
+  "B1": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/mEWUURH0MfP06y1qs65d/VkHOMS8nXdEgKKXoG2HX/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=uNJwubMkiAtrGrmxTAL4P6mWYmg=",
+   "ids": [
+    "hint_auto",
+    "hint",
+    "first_0",
+    "turn_0",
+    "turn_1",
+    "win",
+    "win_duo",
+    "done",
+    "pause",
+    "learn_fr",
+    "learn_en"
+   ],
+   "mode": "guided",
+   "cuts": [
+    1.6,
+    3.48,
+    4.7,
+    6.06,
+    7.5,
+    10.46,
+    13.54,
+    14.56,
+    18.6,
+    20.24
+   ]
+  },
+  "B3": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/PQY72vrIhwSkrkbMq6GX/Ec3ySPo9cZdnfZMaA1l1/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=5-YgAnBxJE8iQbJ0qqKXve7qFPQ=",
+   "ids": [
+    "fr_chicken",
+    "fr_pig",
+    "fr_flower",
+    "fr_tree",
+    "fr_barn",
+    "fr_sun",
+    "fr_cloud",
+    "fr_fence",
+    "fr_fish",
+    "fr_starfish",
+    "fr_crab",
+    "fr_shell",
+    "fr_seaweed",
+    "fr_jelly",
+    "fr_planet",
+    "fr_rocket",
+    "fr_star",
+    "fr_moon",
+    "fr_ufo",
+    "fr_alien",
+    "fr_comet",
+    "fox_fr"
+   ],
+   "mode": "silence",
+   "cuts": [
+    0.69,
+    1.81,
+    2.93,
+    4.29,
+    5.33,
+    6.37,
+    7.45,
+    8.53,
+    9.53,
+    10.77,
+    11.69,
+    12.85,
+    13.81,
+    14.85,
+    15.93,
+    16.89,
+    17.85,
+    18.73,
+    20.05,
+    21.01,
+    22.01
+   ]
+  },
+  "B4": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/UxManUSPMnuz7Kaqb1qw/i1NokSd8n00zl6Hfqt20/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=-6L0FHSCCExJmUnq3QY4jJkT0M4=",
+   "ids": [
+    "en_chicken",
+    "en_pig",
+    "en_flower",
+    "en_tree",
+    "en_barn",
+    "en_sun",
+    "en_cloud",
+    "en_fence",
+    "en_fish",
+    "en_starfish",
+    "en_crab",
+    "en_shell",
+    "en_seaweed",
+    "en_jelly",
+    "en_planet",
+    "en_rocket",
+    "en_star",
+    "en_moon",
+    "en_ufo",
+    "en_alien",
+    "en_comet",
+    "fox_en"
+   ],
+   "mode": "silence"
+  },
+  "S1": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/FPdvwGfOBBb4RFGUXT60/qCcIDzGVebABqDSEGQSr/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=ws-Nf-ASvKAfBA6_M-HV1NjGcG0=",
+   "ids": [
+    "story_i0",
+    "story_o0",
+    "story_i1",
+    "story_o1",
+    "story_i2",
+    "story_o2"
+   ],
+   "mode": "guided",
+   "cuts": [
+    7.78,
+    15.36,
+    21.04,
+    25.72,
+    31.32
+   ]
+  },
+  "S2": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/sMNaYsI8B1p8h9Mf9d5Z/5q789THrzZHuRt3bMfxx/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=NyY1HX94l-q1DMa9LMyM1GZ972A=",
+   "ids": [
+    "story_i3",
+    "story_o3",
+    "story_i4",
+    "story_o4",
+    "story_i5",
+    "story_o5"
+   ],
+   "mode": "guided",
+   "cuts": [
+    4.72,
+    8.38,
+    13.04,
+    16.62,
+    21.58
+   ]
+  },
+  "S3": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/87541214a66c42d6a9ccd18934429887/content_generation/bAgURBPCAn6Gd6s343Nl/S7FKVgyMBWk9SNGOif8z/content.mp3?Expires=1796702400&KeyName=assets-cdn-key-1&Signature=k4CSRN1Zg8AVtSdSiUVFeHWRuDo=",
+   "ids": [
+    "story_i6",
+    "story_o6",
+    "story_i7",
+    "story_o7",
+    "story_i8",
+    "story_o8"
+   ],
+   "mode": "guided",
+   "cuts": [
+    3.8,
+    8.22,
+    12.24,
+    15.64,
+    19.48
+   ]
+  }
+ }
+}

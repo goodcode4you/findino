@@ -1,0 +1,28 @@
+name: Aufnahmen übernehmen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  uebernehmen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet numpy
+
+      - name: Aufnahmen herunterladen und schneiden
+        run: python3 tools/aufnahmen_uebernehmen.py
+
+      - name: Aufnahmen speichern
+        run: |
+          git config user.name "Findino"
+          git config user.email "findino@users.noreply.github.com"
+          git add www/audio
+          git diff --cached --quiet || (git commit -m "Stimmen von Fips übernommen" && git push)

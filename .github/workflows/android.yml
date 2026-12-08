@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: [Stimmen aufnehmen]
+    workflows: [Stimmen aufnehmen, Aufnahmen übernehmen]
     types: [completed]
 
 permissions:
