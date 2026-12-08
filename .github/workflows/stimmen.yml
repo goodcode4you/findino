@@ -1,0 +1,45 @@
+name: Stimmen aufnehmen
+
+on:
+  workflow_dispatch:
+    inputs:
+      stimme:
+        description: Name oder ID der ElevenLabs-Stimme
+        default: Will
+      modell:
+        description: Modell
+        type: choice
+        options: [eleven_multilingual_v2, eleven_flash_v2_5]
+        default: eleven_multilingual_v2
+      neu:
+        description: Alle Sätze neu aufnehmen
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  aufnehmen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sätze bei ElevenLabs aufnehmen
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE: ${{ inputs.stimme }}
+          MODEL: ${{ inputs.modell }}
+          FORCE: ${{ inputs.neu }}
+        run: node tools/stimmen.mjs
+
+      - name: Aufnahmen speichern
+        run: |
+          git config user.name "Findino"
+          git config user.email "findino@users.noreply.github.com"
+          git add www/audio
+          git diff --cached --quiet || (git commit -m "Stimmen aufgenommen: ${{ inputs.stimme }}" && git push)
