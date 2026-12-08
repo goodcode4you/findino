@@ -1,0 +1,27 @@
+name: Bildquellen holen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bilder herunterladen
+        run: |
+          mkdir -p tools/quelle
+          python3 -c "
+          import json,urllib.request
+          for k,u in json.load(open('tools/quellen.json')).items():
+              open(f'tools/quelle/{k}.png','wb').write(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'findino'}),timeout=90).read()); print(k)
+          "
+      - name: Speichern
+        run: |
+          git config user.name "Findino"
+          git config user.email "findino@users.noreply.github.com"
+          git add tools/quelle
+          git diff --cached --quiet || (git commit -m "Bildquellen" && git push)

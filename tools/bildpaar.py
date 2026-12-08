@@ -1,0 +1,97 @@
+"""Erstellt aus einem illustrierten Bild ein Suchbild-Paar.
+
+tools/bilder.json:
+  [{"id": "alp1", "name": "...", "url": "<Bild>", "ages": [...],
+    "diffs": [{"box": [x0, y0, x1, y1], "select": {...}, "change": {...}, "text": "...", "op": "color"}]}]
+
+select: welche Pixel in der Box betroffen sind
+  {"hue": [von, bis]}       Farbton in Grad (über 360 hinweg erlaubt, z. B. [340, 15])
+  {"minSat": 0.3, "minVal": 0.2, "maxSat": 1, "maxVal": 1}
+change: {"hue": neuer Farbton in Grad} oder {"shift": Grad}, optional "sat", "valMul"
+Ergebnis: www/levels/<id>_a.jpg, <id>_b.jpg und www/levels/levels.json (Trefferflächen aus den tatsächlich geänderten Pixeln).
+"""
+import json, os, urllib.request, io
+import numpy as np
+from PIL import Image
+
+OUT = 'www/levels'
+os.makedirs(OUT, exist_ok=True)
+cfg = json.load(open('tools/bilder.json'))
+
+
+def rgb_to_hsv(a):
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mx = a.max(-1); mn = a.min(-1); d = mx - mn
+    h = np.zeros_like(mx)
+    m = d > 1e-6
+    rm = m & (mx == r); gm = m & (mx == g) & ~rm; bm = m & ~rm & ~gm
+    h[rm] = ((g - b)[rm] / d[rm]) % 6
+    h[gm] = (b - r)[gm] / d[gm] + 2
+    h[bm] = (r - g)[bm] / d[bm] + 4
+    h = h * 60
+    s = np.where(mx > 1e-6, d / np.maximum(mx, 1e-6), 0)
+    return h, s, mx
+
+
+def hsv_to_rgb(h, s, v):
+    h = (h % 360) / 60
+    i = np.floor(h).astype(int) % 6
+    f = h - np.floor(h)
+    p = v * (1 - s); q = v * (1 - s * f); t = v * (1 - s * (1 - f))
+    out = np.zeros(h.shape + (3,))
+    for k, (r, g, b) in enumerate([(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)]):
+        m = i == k
+        out[m, 0] = r[m]; out[m, 1] = g[m]; out[m, 2] = b[m]
+    return out
+
+
+def in_hue(h, lo, hi):
+    return (h >= lo) & (h <= hi) if lo <= hi else (h >= lo) | (h <= hi)
+
+
+levels = []
+for lv in cfg:
+    req = urllib.request.Request(lv['url'], headers={'User-Agent': 'findino-build'})
+    img = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).convert('RGB')
+    W, H = img.size
+    a = np.asarray(img).astype(np.float64) / 255
+    b = a.copy()
+    diffs = []
+    for d in lv['diffs']:
+        x0, y0, x1, y1 = [int(v) for v in d['box']]
+        reg = b[y0:y1, x0:x1]
+        h, s, v = rgb_to_hsv(reg)
+        sel = d.get('select', {})
+        m = np.ones(h.shape, bool)
+        if 'hue' in sel: m &= in_hue(h, *sel['hue'])
+        m &= (s >= sel.get('minSat', 0)) & (s <= sel.get('maxSat', 1))
+        m &= (v >= sel.get('minVal', 0)) & (v <= sel.get('maxVal', 1))
+        ch = d['change']
+        nh = np.full_like(h, ch['hue']) if 'hue' in ch else h + ch.get('shift', 0)
+        ns = np.clip(s * ch.get('satMul', 1) if 'sat' not in ch else np.full_like(s, ch['sat']), 0, 1)
+        nv = np.clip(v * ch.get('valMul', 1), 0, 1)
+        new = hsv_to_rgb(nh, ns, nv)
+        reg[m] = new[m]
+        b[y0:y1, x0:x1] = reg
+        ys, xs = np.nonzero(m)
+        n = len(xs)
+        if n < 200:
+            print(f'⚠ {lv["id"]}: Unterschied «{d["text"]}» betrifft nur {n} Pixel'); continue
+        # Trefferfläche: Kreis um die geänderten Pixel (robust gegen Ausreisser)
+        qx0, qx1 = np.percentile(xs, [3, 97]) + x0
+        qy0, qy1 = np.percentile(ys, [3, 97]) + y0
+        cx, cy = (qx0 + qx1) / 2, (qy0 + qy1) / 2
+        r = max(qx1 - qx0, qy1 - qy0) / 2 * 1.1
+        diffs.append({'x': round(cx, 1), 'y': round(cy, 1), 'r': round(max(r, W * 0.035), 1), 'text': d['text'], 'op': d.get('op', 'color')})
+        print(f'✓ {lv["id"]}: {d["text"]} ({n} Pixel, Mitte {cx:.0f}/{cy:.0f}, Radius {r:.0f})')
+    Image.fromarray((a * 255).round().astype(np.uint8)).save(f'{OUT}/{lv["id"]}_a.jpg', quality=86, optimize=True)
+    Image.fromarray((np.clip(b, 0, 1) * 255).round().astype(np.uint8)).save(f'{OUT}/{lv["id"]}_b.jpg', quality=86, optimize=True)
+    levels.append({'id': lv['id'], 'name': lv['name'], 'w': W, 'h': H, 'a': f'levels/{lv["id"]}_a.jpg', 'b': f'levels/{lv["id"]}_b.jpg', 'ages': lv.get('ages', []), 'diffs': diffs})
+
+old = []
+try:
+    old = [l for l in json.load(open(f'{OUT}/levels.json')) if l['id'] not in {x['id'] for x in levels}]
+except Exception:
+    pass
+json.dump(old + levels, open(f'{OUT}/levels.json', 'w'), indent=1, ensure_ascii=False)
+print(len(old) + len(levels), 'Bildpaare')
