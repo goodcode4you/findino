@@ -43,7 +43,7 @@
     "left_11",
     "left_12"
    ],
-   "mode": "silence",
+   "mode": "guided",
    "cuts": [
     1.04,
     2.42,
