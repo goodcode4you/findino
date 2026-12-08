@@ -462,6 +462,37 @@ const STORY=[
 {w:'space',t:'Hinter dem Mond',i:'Da ist Wusel, hinter dem Mond! Findest du die letzten Unterschiede?',o:'Wusel schaut ganz traurig. Wusel wollte gar nicht frech sein. Wusel war nur allein und wollte mitspielen. Jetzt sind Fips und Wusel Freunde. Und du bekommst einen ganz besonderen Sticker!'}
 ];
 
+
+/* ---------- Feste Sätze für die aufgenommene KI-Stimme (ElevenLabs) ----------
+   Jeder Satz hat eine ID. Liegt audio/clips.json mit einer Aufnahme dafür vor, spielt das Spiel sie ab,
+   sonst spricht die Stimme des Geräts. Kurz gehalten, damit das kostenlose Kontingent reicht. */
+const PH={
+ start_mini:'Schau genau! Auf einem Bild sind drei Sachen anders. Tipp sie an!',
+ start_kids:'Findest du die fünf Unterschiede?',
+ start_profi:'Sieben Unterschiede haben sich versteckt. Viel Glück!',
+ start_pro:'Zehn knifflige Unterschiede. Die Zeit läuft!',
+ start_any:'Findest du alle Unterschiede?',
+ hello:'Hallo, ich bin Fips, der Detektiv-Fuchs. Findest du alle Unterschiede?',
+ p0:'Super!',p1:'Toll!',p2:'Genau!',p3:'Richtig!',p4:'Gut gesehen!',p5:'Bravo!',p6:'Klasse!',
+ op_remove:'Da fehlt etwas!',op_color:'Die Farbe ist anders!',op_flip:'Das ist gespiegelt!',op_size:'Die Grösse ist anders!',op_rotate:'Das ist gedreht!',op_detail:'Zähl mal genau nach!',
+ left_1:'Nur noch einer!',
+ miss0:'Hier ist alles gleich. Schau noch einmal genau!',miss1:'Hmm, das sieht auf beiden Bildern gleich aus.',miss2:'Knapp daneben. Such weiter!',miss_pen:'Daneben! Drei Sekunden Strafe.',
+ hint_auto:'Psst! Schau mal hier hin.',hint:'Hier versteckt sich ein Unterschied.',
+ first_0:'Rot fängt an.',turn_0:'Jetzt ist Rot dran.',turn_1:'Jetzt ist Blau dran.',
+ win:'Super gemacht! Du hast alle Unterschiede gefunden.',win_duo:'Super! Ihr habt zusammen alle Unterschiede gefunden.',done:'Geschafft!',
+ pause:'Fips ist müde und macht jetzt Pause. Morgen gibt es neue Suchbilder!',
+ learn_fr:'Auf Französisch heisst das:',learn_en:'Auf Englisch heisst das:',fox_fr:'le renard',fox_en:'the fox'
+};
+for(let n=2;n<=12;n++)PH['left_'+n]='Noch '+WORDS[n]+'.';
+STORY.forEach((c,i)=>{PH['story_i'+i]=c.i;PH['story_o'+i]=c.o});
+Object.entries(T).forEach(([k,t])=>{if(k!=='wusel'){PH['fr_'+k]=t.fr;PH['en_'+k]=t.en}});
+window.__findinoPH=PH;
+const PHL=id=>/^(fr_|fox_fr)/.test(id)?'fr':/^(en_|fox_en)/.test(id)?'en':'de';
+const P=(id,t)=>({id,t:t??PH[id],l:PHL(id)});
+const opKey=op=>/color/i.test(op)?'color':/size|big/i.test(op)?'size':op;
+let AUD=null;
+try{fetch('audio/clips.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object')AUD=j}).catch(()=>{})}catch(e){}
+
 /* ---------- Speicher ---------- */
 const KEY='fips-findets-v1'; /* Schlüssel bleibt, damit gespeicherte Sticker erhalten bleiben */
 let S={stickers:[],best:{},age:'mini',set:{},day:{},story:0,mode:'solo',names:['',''],mine:[]};
@@ -591,8 +622,15 @@ try{const u=window.claude&&window.claude.use;if(u)Promise.resolve(u('tts')).then
 /* In der Android-App (Capacitor): Sprachausgabe von Android über das Plugin TextToSpeech */
 let NT=null,ntTok=0,ntErr='',ntApp=null;
 const aiOn=()=>ai&&!aiGone&&S.set.engine!=='device'&&!(aiLangs&&!aiLangs.some(l=>l.toLowerCase().startsWith('de')));
+let audTok=0,audEl=null;
+function playClips(ids){
+  const my=++audTok;try{audEl&&audEl.pause()}catch(e){}
+  let i=0;const next=()=>{if(my!==audTok||i>=ids.length)return;const a=new Audio('audio/'+AUD[ids[i++]]);audEl=a;a.onended=next;a.onerror=next;a.play().catch(next)};next();
+}
 function speak(parts){
-  if(S.set.mute||!S.set.voice||aiDenied)return;
+  if(S.set.mute||!S.set.voice)return;
+  if(AUD&&parts.length&&parts.every(p=>p.id&&AUD[p.id])){playClips(parts.map(p=>p.id));return}
+  if(aiDenied)return;
   if(NT){
     const my=++ntTok;
     (async()=>{try{await NT.stop()}catch(e){}
@@ -611,7 +649,7 @@ function speak(parts){
   try{speechSynthesis.cancel()}catch(e){}
   setTimeout(()=>{for(const p of parts){const v=voiceFor(p.l||'de');if(!v)continue;try{const u=new SpeechSynthesisUtterance(p.t);u.voice=v;u.lang=v.lang;u.rate=S.set.rate*(p.l&&p.l!=='de'?.9:1);u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}},90);
 }
-const hush=()=>{if(NT){ntTok++;NT.stop().catch(()=>{})}try{HAS_TTS&&speechSynthesis.cancel()}catch(e){}if(ai&&aiState!=='idle')ai.stop().catch(()=>{})};
+const hush=()=>{audTok++;try{audEl&&audEl.pause()}catch(e){}if(NT){ntTok++;NT.stop().catch(()=>{})}try{HAS_TTS&&speechSynthesis.cancel()}catch(e){}if(ai&&aiState!=='idle')ai.stop().catch(()=>{})};
 function say(text,talk,extra){$('#bub').textContent=text;if(talk)speak([{t:text,l:'de'}].concat(extra||[]))}
 const muteIcon=()=>$$('.mute').forEach(b=>{b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>${S.set.mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'}</svg>`;b.setAttribute('aria-pressed',S.set.mute)});
 
@@ -654,7 +692,8 @@ function startGame(cfg,resume){
   show('game');drawMarks(false);updHint();updTurn();
   const n=lvl.diffs.length;
   const intro=st.mode==='free'?A.start:n===1?'Ein Unterschied hat sich versteckt. Findest du ihn?':`${cap(WORDS[n]||String(n))} Unterschiede haben sich versteckt. Findest du sie?`;
-  say(st.coop?`${intro} ${pname(0)} fängt an.`:intro,true);
+  $('#bub').textContent=st.coop?`${intro} ${pname(0)} fängt an.`:intro;
+  speak([P(st.mode==='free'?'start_'+S.age:'start_any',intro)].concat(st.coop?[P('first_0',`${pname(0)} fängt an.`)]:[]));
 }
 function drawMarks(anim){
   const last=st.found[st.found.length-1];
@@ -682,15 +721,15 @@ function found(i){
   $$('.stage .hint').forEach(g=>g.innerHTML='');
   const d=lvl.diffs[i],left=lvl.diffs.length-st.found.length;
   if(st.coop){st.turn=1-st.turn;updTurn()}
-  const p=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  const pk=Math.floor(Math.random()*PRAISE.length),p=PRAISE[pk];
   let txt=`${p} ${describe(d)}`;
-  const extra=[];
-  if(S.set.learn){const w=T[d.t][S.set.learn];extra.push({t:`Auf ${S.set.learn==='fr'?'Französisch':'Englisch'} heisst das:`,l:'de'},{t:w,l:S.set.learn});txt+=` (${S.set.learn==='fr'?'Französisch':'Englisch'}: ${w})`}
-  if(!left){$('#bub').textContent=txt;speak([{t:`${p} ${describe(d)}`,l:'de'}].concat(extra));setTimeout(win,extra.length?2600:1400);st.done=true;return}
+  const head=[P('p'+pk),P('op_'+opKey(d.op),describe(d))],extra=[];
+  if(S.set.learn){const w=T[d.t][S.set.learn];extra.push(P('learn_'+S.set.learn),P(S.set.learn+'_'+d.t));txt+=` (${S.set.learn==='fr'?'Französisch':'Englisch'}: ${w})`}
+  if(!left){$('#bub').textContent=txt;speak(head.concat(extra));setTimeout(win,extra.length?2600:1400);st.done=true;return}
   const rest=left===1?'Nur noch einer!':`Noch ${WORDS[left]||left}.`;
   const turnTxt=st.coop?` Jetzt ist ${pname(st.turn)} dran.`:'';
   $('#bub').textContent=`${txt} ${rest}${turnTxt}`;
-  if(talkNow())speak([{t:`${p} ${describe(d)}`,l:'de'}].concat(extra,[{t:rest+turnTxt,l:'de'}]));
+  if(talkNow())speak(head.concat(extra,[P(left===1?'left_1':'left_'+left,rest)],st.coop?[P('turn_'+st.turn,turnTxt.trim())]:[]));
 }
 let lastMissSay=0;
 const MISS=['Hier ist alles gleich. Schau noch einmal genau!','Hmm, das sieht auf beiden Bildern gleich aus.','Knapp daneben. Such weiter!'];
@@ -701,7 +740,7 @@ function miss(svg,p){
   const el=g.lastElementChild;setTimeout(()=>el.remove(),900);
   if(pen)st.t0-=3000;
   const now=performance.now();
-  if(now-lastMissSay>4000){lastMissSay=now;say(pen?'Daneben! Drei Sekunden Strafe.':MISS[Math.floor(Math.random()*MISS.length)],S.age==='mini')}
+  if(now-lastMissSay>4000){lastMissSay=now;const mid=pen?'miss_pen':'miss'+Math.floor(Math.random()*3);$('#bub').textContent=PH[mid];if(S.age==='mini')speak([P(mid)])}
 }
 function hint(auto){
   const A=AGES[S.age];
@@ -713,7 +752,7 @@ function hint(auto){
   const html=`<circle class="ring" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${Math.min(d.r*1.7,70).toFixed(1)}"/>`;
   $$('.stage .hint').forEach(g=>g.innerHTML=html);
   setTimeout(()=>$$('.stage .hint').forEach(g=>g.innerHTML=''),2600);
-  say(auto?'Psst! Schau mal hier hin.':'Hier versteckt sich ein Unterschied.',talkNow());
+  const hid=auto?'hint_auto':'hint';$('#bub').textContent=PH[hid];if(talkNow())speak([P(hid)]);
   st.act=performance.now();
 }
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -740,18 +779,18 @@ function win(){
   sfx.win();
   if(st.mode==='story'){
     const c=STORY[st.ch],last=st.ch===STORY.length-1;
-    speak([{t:'Geschafft! '+c.o,l:'de'}]);$('#bub').textContent='Geschafft!';
+    speak([P('done'),P('story_o'+st.ch)]);$('#bub').textContent='Geschafft!';
     box(`<div class="duo"><div class="fx">${fox()}</div><div class="wu">${wuselSVG()}</div></div><h3>${last?'Ende gut, alles gut!':'Geschafft!'}</h3><p class="story">${c.o}</p>${duo?`<p><b>Zusammen geschafft!</b> ${duo}</p>`:''}<div class="big" style="width:110px">${stickerSVG(stk)}</div><div class="row"><button class="pill" data-act="map">Zur Karte</button>${last?'':'<button class="pill go" data-act="nextch">Weiter</button>'}</div>`);
     return;
   }
   const head=st.coop?'Zusammen geschafft!':'Alle gefunden!';
-  say(st.coop?'Super! Ihr habt zusammen alle Unterschiede gefunden.':'Super gemacht! Du hast alle Unterschiede gefunden.',true);
+  const wid=st.coop?'win_duo':'win';$('#bub').textContent=PH[wid];speak([P(wid)]);
   box(`<h3>${head}</h3><div class="stars">${starsSVG(k)}</div>${duo?`<p><b>${duo}</b></p>`:''}${rec?`<p><b>${rec}</b></p>`:''}<p>Neuer Sticker für dein Album:</p><div class="big">${stickerSVG(stk)}</div><div class="row"><button class="pill" data-act="menu">Menü</button><button class="pill" data-act="album">Album</button><button class="pill go" data-act="${st.mode==='custom'?'again':'next'}">${st.mode==='custom'?'Nochmals spielen':'Nächstes Bild'}</button></div>`);
 }
 function storyIntro(i){
   const c=STORY[i];
   box(`<div class="duo"><div class="fx">${fox()}</div><div class="wu">${wuselSVG()}</div></div><h3>Kapitel ${i+1}: ${c.t}</h3><p class="story">${c.i}</p><div class="row"><button class="pill" data-act="close">Zur Karte</button><button class="pill go" data-act="play" data-ch="${i}">Los geht's!</button></div>`);
-  speak([{t:c.i,l:'de'}]);
+  speak([P('story_i'+i)]);
 }
 
 /* ---------- Rätsel-Baukasten ---------- */
@@ -849,7 +888,7 @@ function parentBox(){
 }
 function pauseBox(){
   box(`<div class="big">${fox(true)}</div><h3>Fips macht Pause</h3><p>Für heute sind alle Suchbilder gespielt. Morgen gibt es neue!</p><div class="row"><button class="pill" data-act="unlock">Eltern: freischalten</button><button class="pill go" data-act="menu">Zum Menü</button></div>`);
-  speak([{t:'Fips ist müde und macht jetzt Pause. Morgen gibt es neue Suchbilder!',l:'de'}]);
+  speak([P('pause')]);
 }
 
 /* ---------- Ereignisse ---------- */
@@ -908,7 +947,7 @@ $('#box').addEventListener('change',e=>{
 $('#box').addEventListener('click',e=>{
   const t=e.target;
   if(t.id==='ntInst'&&NT){NT.openInstall().catch(e=>{ntErr=String((e&&e.message)||e);ntStatus()})}
-  if(t.id==='testV'){const was=S.set.mute;S.set.mute=false;speak([{t:'Hallo, ich bin Fips, der Detektiv-Fuchs. Findest du alle Unterschiede?',l:'de'}].concat(S.set.learn?[{t:'Auf '+(S.set.learn==='fr'?'Französisch':'Englisch')+' heisst Fuchs:',l:'de'},{t:S.set.learn==='fr'?'le renard':'the fox',l:S.set.learn}]:[]));S.set.mute=was}
+  if(t.id==='testV'){const was=S.set.mute;S.set.mute=false;speak([P('hello')].concat(S.set.learn?[P('learn_'+S.set.learn),P('fox_'+S.set.learn)]:[]));S.set.mute=was}
   if(t.id==='resetB'||t.id==='resetS'){if(t.dataset.sure){if(t.id==='resetB')S.stickers=[];else S.story=0;save();t.textContent='Erledigt';t.disabled=true}else{t.dataset.sure=1;t.textContent='Wirklich? Nochmals tippen'}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden){e.preventDefault();closeBox()}});

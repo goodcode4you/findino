@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Findino Stimmen</title>
+<style>
+:root{--bg:#ffd23f;--ink:#121212;--card:#fff;--mk:#ff3b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:40px;line-height:1.05;margin:0 0 6px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px;margin-top:18px}
+h2{margin:0 0 8px;font-size:22px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:44px}
+button{font:inherit;font-weight:800;border:3px solid var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;background:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer;margin:10px 8px 0 0}
+button.go{background:var(--mk);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.hint{font-size:14px;opacity:.8;margin:6px 0 0}
+.stat{font-weight:800}
+.bar{height:16px;border:2px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--mk);transition:width .2s}
+#log{max-height:260px;overflow:auto;font-size:14px;margin-top:10px;white-space:pre-wrap}
+.err{color:#b00020}
+</style>
+</head>
+<body>
+<main>
+<h1>Findino: Stimmen aufnehmen</h1>
+<p>Dieses Werkzeug lässt Fips' Sätze einmal von ElevenLabs aufnehmen und packt sie in eine ZIP-Datei. Die Datei schickst du danach in den Chat.</p>
+
+<section class="card">
+<h2>1. Zugang</h2>
+<label for="key">ElevenLabs-API-Schlüssel</label>
+<input id="key" type="password" autocomplete="off" placeholder="sk_…">
+<p class="hint">Der Schlüssel bleibt nur in diesem Browserfenster und geht direkt an ElevenLabs. Er wird nirgends gespeichert. Gib ihn nicht im Chat weiter.</p>
+<button id="load">Verbinden</button>
+<p id="acct" class="hint"></p>
+</section>
+
+<section class="card">
+<h2>2. Stimme wählen</h2>
+<label for="voice">Stimme</label>
+<select id="voice" disabled><option>Zuerst verbinden</option></select>
+<label for="model">Modell</label>
+<select id="model">
+<option value="eleven_multilingual_v2">Multilingual v2: beste Qualität (1 Credit pro Zeichen)</option>
+<option value="eleven_flash_v2_5">Flash v2.5: schneller und halb so teuer</option>
+</select>
+<p class="hint">Tipp: Hör dir zwei, drei Stimmen mit «Probe hören» an. Eine Probe kostet etwa 70 Credits.</p>
+<button id="test" disabled>Probe hören</button>
+</section>
+
+<section class="card">
+<h2>3. Alle Sätze aufnehmen</h2>
+<p><span class="stat" id="sum"></span></p>
+<button id="rec" class="go" disabled>Alle aufnehmen</button>
+<button id="zip" disabled>ZIP herunterladen</button>
+<div class="bar"><i id="prog"></i></div>
+<div id="log"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const PH={"start_mini": "Schau genau! Auf einem Bild sind drei Sachen anders. Tipp sie an!", "start_kids": "Findest du die fünf Unterschiede?", "start_profi": "Sieben Unterschiede haben sich versteckt. Viel Glück!", "start_pro": "Zehn knifflige Unterschiede. Die Zeit läuft!", "start_any": "Findest du alle Unterschiede?", "hello": "Hallo, ich bin Fips, der Detektiv-Fuchs. Findest du alle Unterschiede?", "p0": "Super!", "p1": "Toll!", "p2": "Genau!", "p3": "Richtig!", "p4": "Gut gesehen!", "p5": "Bravo!", "p6": "Klasse!", "op_remove": "Da fehlt etwas!", "op_color": "Die Farbe ist anders!", "op_flip": "Das ist gespiegelt!", "op_size": "Die Grösse ist anders!", "op_rotate": "Das ist gedreht!", "op_detail": "Zähl mal genau nach!", "left_1": "Nur noch einer!", "miss0": "Hier ist alles gleich. Schau noch einmal genau!", "miss1": "Hmm, das sieht auf beiden Bildern gleich aus.", "miss2": "Knapp daneben. Such weiter!", "miss_pen": "Daneben! Drei Sekunden Strafe.", "hint_auto": "Psst! Schau mal hier hin.", "hint": "Hier versteckt sich ein Unterschied.", "first_0": "Rot fängt an.", "turn_0": "Jetzt ist Rot dran.", "turn_1": "Jetzt ist Blau dran.", "win": "Super gemacht! Du hast alle Unterschiede gefunden.", "win_duo": "Super! Ihr habt zusammen alle Unterschiede gefunden.", "done": "Geschafft!", "pause": "Fips ist müde und macht jetzt Pause. Morgen gibt es neue Suchbilder!", "learn_fr": "Auf Französisch heisst das:", "learn_en": "Auf Englisch heisst das:", "fox_fr": "le renard", "fox_en": "the fox", "left_2": "Noch zwei.", "left_3": "Noch drei.", "left_4": "Noch vier.", "left_5": "Noch fünf.", "left_6": "Noch sechs.", "left_7": "Noch sieben.", "left_8": "Noch acht.", "left_9": "Noch neun.", "left_10": "Noch zehn.", "left_11": "Noch elf.", "left_12": "Noch zwölf.", "story_i0": "Fips hat eine Zauberkamera. Sie macht immer zwei Fotos auf einmal. Doch auf dem zweiten Foto ist etwas anders! Wer war das bloss?", "story_o0": "Da kichert etwas! Eine kleine Wolke saust davon. Das ist Wusel, der Wolkenwicht. Wusel hat die Fotos verzaubert.", "story_i1": "Wusel ist zum Bauernhof geflogen. Schnell hinterher! Auch auf diesem Foto hat Wusel gezaubert.", "story_o1": "Wusel kitzelt ein Huhn an der Nase. Dann fliegt Wusel weiter, über die Hügel.", "story_i2": "Bald geht die Sonne unter. Fips sieht Wusel hinter der Scheune. Was hat Wusel diesmal verändert?", "story_o2": "Platsch! Wusel springt in den Bach und schwimmt bis zum Meer. Fips setzt seine Taucherbrille auf.", "story_i3": "Unter Wasser ist alles blau und still. Aber auch hier hat Wusel gezaubert.", "story_o3": "Ein freundlicher Fisch blubbert: Wusel ist dort entlang geschwommen!", "story_i4": "Die Krabben sind ganz aufgeregt. Wusel hat bei ihnen allerlei durcheinandergebracht.", "story_o4": "Die Krabben klappern fröhlich mit ihren Scheren. Danke, Fips!", "story_i5": "Wusel versteckt sich in einer Luftblase. Die Blase steigt nach oben, immer höher.", "story_o5": "Die Blase fliegt bis zu den Sternen! Fips steigt in eine Rakete. Drei, zwei, eins, los!", "story_i6": "Im Weltraum funkeln tausend Sterne. Wo ist Wusel nur?", "story_o6": "Ein Komet saust vorbei und ruft: Ich habe Wusel gesehen, beim Mond!", "story_i7": "Ein kleines Marsmännchen winkt Fips zu. Auch hier war Wusel schon.", "story_o7": "Das Marsmännchen zeigt zum Mond. Dort versteckt sich Wusel!", "story_i8": "Da ist Wusel, hinter dem Mond! Findest du die letzten Unterschiede?", "story_o8": "Wusel schaut ganz traurig. Wusel wollte gar nicht frech sein. Wusel war nur allein und wollte mitspielen. Jetzt sind Fips und Wusel Freunde. Und du bekommst einen ganz besonderen Sticker!", "fr_chicken": "la poule", "en_chicken": "the hen", "fr_pig": "le cochon", "en_pig": "the pig", "fr_flower": "la fleur", "en_flower": "the flower", "fr_tree": "l'arbre", "en_tree": "the tree", "fr_barn": "la grange", "en_barn": "the barn", "fr_sun": "le soleil", "en_sun": "the sun", "fr_cloud": "le nuage", "en_cloud": "the cloud", "fr_fence": "la clôture", "en_fence": "the fence", "fr_fish": "le poisson", "en_fish": "the fish", "fr_starfish": "l'étoile de mer", "en_starfish": "the starfish", "fr_crab": "le crabe", "en_crab": "the crab", "fr_shell": "le coquillage", "en_shell": "the shell", "fr_seaweed": "les algues", "en_seaweed": "the seaweed", "fr_jelly": "la méduse", "en_jelly": "the jellyfish", "fr_planet": "la planète", "en_planet": "the planet", "fr_rocket": "la fusée", "en_rocket": "the rocket", "fr_star": "l'étoile", "en_star": "the star", "fr_moon": "la lune", "en_moon": "the moon", "fr_ufo": "la soucoupe volante", "en_ufo": "the flying saucer", "fr_alien": "le martien", "en_alien": "the alien", "fr_comet": "la comète", "en_comet": "the comet"};
+const $=s=>document.querySelector(s);
+const API='https://api.elevenlabs.io/v1';
+const ids=Object.keys(PH);
+const lang=id=>/^(fr_|fox_fr)/.test(id)?'fr':/^(en_|fox_en)/.test(id)?'en':'de';
+const chars=ids.reduce((n,k)=>n+PH[k].length,0);
+const clips={};
+let busy=false;
+$('#sum').textContent=`${ids.length} Sätze, ${chars.toLocaleString('de-CH')} Zeichen, also höchstens etwa ${chars.toLocaleString('de-CH')} Credits.`;
+const log=(t,err)=>{const d=document.createElement('div');d.textContent=t;if(err)d.className='err';$('#log').prepend(d)};
+const hdr=()=>({'xi-api-key':$('#key').value.trim(),'Content-Type':'application/json'});
+async function api(path,opt){
+  let r;
+  try{r=await fetch(API+path,Object.assign({headers:hdr()},opt||{}))}
+  catch(e){throw new Error('Keine Verbindung zu ElevenLabs. Prüfe die Internetverbindung oder öffne die Datei in Chrome oder Edge.')}
+  if(!r.ok){let m=r.status+'';try{const j=await r.json();m=(j.detail&&(j.detail.message||j.detail.status||JSON.stringify(j.detail)))||m}catch(e){}throw new Error(m)}
+  return r;
+}
+$('#load').onclick=async()=>{
+  $('#acct').textContent='Verbinde …';
+  try{
+    const v=await (await api('/voices')).json();
+    const list=(v.voices||[]).sort((a,b)=>a.name.localeCompare(b.name));
+    $('#voice').innerHTML=list.map(x=>{const l=x.labels||{};const info=[l.gender,l.age,l.accent,l.descriptive||l.description].filter(Boolean).join(', ');const o=document.createElement('option');o.value=x.voice_id;o.textContent=x.name+(info?' ('+info+')':'');return o.outerHTML}).join('');
+    $('#voice').disabled=false;$('#test').disabled=false;$('#rec').disabled=false;
+    let t=list.length+' Stimmen gefunden.';
+    try{const s=await (await api('/user/subscription')).json();if(s&&s.character_limit!=null)t+=` Verbraucht: ${s.character_count.toLocaleString('de-CH')} von ${s.character_limit.toLocaleString('de-CH')} Credits diesen Monat.`}catch(e){}
+    $('#acct').textContent=t;
+  }catch(e){$('#acct').textContent='Fehler: '+e.message}
+};
+async function tts(id){
+  const model=$('#model').value,l=lang(id);
+  const body={text:PH[id],model_id:l==='de'?model:'eleven_flash_v2_5',voice_settings:{stability:.45,similarity_boost:.8,style:.35,use_speaker_boost:true}};
+  if(body.model_id==='eleven_flash_v2_5')body.language_code=l;
+  const r=await api(`/text-to-speech/${encodeURIComponent($('#voice').value)}?output_format=mp3_44100_64`,{method:'POST',body:JSON.stringify(body)});
+  return await r.blob();
+}
+$('#test').onclick=async()=>{
+  try{$('#test').disabled=true;const b=await tts('hello');new Audio(URL.createObjectURL(b)).play()}
+  catch(e){log('Probe: '+e.message,true)}
+  finally{$('#test').disabled=false}
+};
+$('#rec').onclick=async()=>{
+  if(busy)return;busy=true;$('#rec').disabled=true;$('#zip').disabled=true;
+  let done=0,fail=0;
+  for(const id of ids){
+    if(!clips[id]){
+      try{clips[id]=await tts(id);log('✓ '+PH[id])}
+      catch(e){fail++;log('✗ '+id+': '+e.message,true);if(/quota|credit|limit|401|unauthor/i.test(e.message))break}
+    }
+    done++;$('#prog').style.width=(done/ids.length*100)+'%';
+  }
+  busy=false;$('#rec').disabled=false;$('#rec').textContent=fail?'Fehlende nochmals aufnehmen':'Alle aufnehmen';
+  $('#zip').disabled=!Object.keys(clips).length;
+  log(fail?`${fail} Sätze fehlen noch. Du kannst es nochmals versuchen, bereits aufgenommene werden nicht wiederholt.`:'Fertig! Jetzt «ZIP herunterladen» und die Datei in den Chat schicken.',!!fail);
+};
+$('#zip').onclick=async()=>{
+  const z=new JSZip(),map={};
+  for(const [id,b] of Object.entries(clips)){map[id]=id+'.mp3';z.file('audio/'+id+'.mp3',b)}
+  z.file('audio/clips.json',JSON.stringify(map,null,1));
+  z.file('audio/stimme.json',JSON.stringify({voice_id:$('#voice').value,voice:$('#voice').selectedOptions[0]?.textContent||'',model:$('#model').value,erstellt:new Date().toISOString(),texte:PH},null,1));
+  const blob=await z.generateAsync({type:'blob'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='findino-stimmen.zip';document.body.appendChild(a);a.click();a.remove();
+};
+}
+</script>
+</body>
+</html>
