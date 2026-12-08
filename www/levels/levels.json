@@ -1,0 +1,135 @@
+[
+ {
+  "id": "hof1",
+  "name": "Bauernhof",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/hof1_a.jpg",
+  "b": "levels/hof1_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 453.5,
+    "y": 141.5,
+    "r": 157.9,
+    "text": "Die Äpfel sind gelb.",
+    "op": "color"
+   },
+   {
+    "x": 1082.5,
+    "y": 564.5,
+    "r": 107.3,
+    "text": "Das Schwein ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 624.0,
+    "y": 390.5,
+    "r": 50.6,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 134.5,
+    "y": 189.5,
+    "r": 160.0,
+    "text": "Die Scheune ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 714.5,
+    "y": 70.0,
+    "r": 55.6,
+    "text": "Eine Wolke fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 1110.0,
+    "y": 173.5,
+    "r": 105.6,
+    "text": "Die Blumen am Balkon sind blau.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "alp1",
+  "name": "Alpdorf",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/alp1_a.jpg",
+  "b": "levels/alp1_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 561.0,
+    "y": 343.0,
+    "r": 44.8,
+    "text": "Fips' Mütze ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 271.5,
+    "y": 222.5,
+    "r": 57.8,
+    "text": "Die Fensterläden sind rot.",
+    "op": "color"
+   },
+   {
+    "x": 176.5,
+    "y": 571.5,
+    "r": 44.8,
+    "text": "Das Küken ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 958.0,
+    "y": 226.5,
+    "r": 71.0,
+    "text": "Die Ziege hat graue Flecken.",
+    "op": "color"
+   },
+   {
+    "x": 531.0,
+    "y": 50.5,
+    "r": 68.2,
+    "text": "Eine Wolke fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 695.5,
+    "y": 395.5,
+    "r": 44.8,
+    "text": "Die Blumen im Topf sind gelb.",
+    "op": "color"
+   },
+   {
+    "x": 74.0,
+    "y": 40.0,
+    "r": 44.8,
+    "text": "Ein Apfel ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 198.0,
+    "y": 364.0,
+    "r": 44.8,
+    "text": "Die Kuhglocke ist silbern.",
+    "op": "color"
+   },
+   {
+    "x": 335.3,
+    "y": 125.5,
+    "r": 44.8,
+    "text": "Die Balkonblumen sind blau.",
+    "op": "color"
+   }
+  ]
+ }
+]

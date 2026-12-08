@@ -126,6 +126,10 @@ h2{font-size:21px;margin:14px 0 8px}
       <input id="n2" maxlength="12" aria-label="Name von Spieler 2" style="--c:#2f7de1" placeholder="Blau">
     </div>
   </div>
+  <section id="pairSec" hidden>
+  <h2>Gemalte Suchbilder <small style="font-size:.6em;opacity:.7">neu, Test</small></h2>
+  <div class="worlds pairs" id="pairs"></div>
+  </section>
   <h2>Welt wählen und los</h2>
   <div class="worlds" id="worlds"></div>
   <h2>Die Geschichte</h2>
@@ -180,7 +184,10 @@ h2{font-size:21px;margin:14px 0 8px}
 @media (max-width:560px){.lbl{display:none}.dots i{width:16px;height:16px}.foxbar .fx{width:44px}.bub{font-size:15px;line-height:1.25}.foxbar .pill{padding:6px 12px;font-size:15px}}
 
 .stage .frame{width:min(calc((100cqw - 40px)/2),calc((100cqh - 24px)*4/3 + 24px))!important}
-@media (max-aspect-ratio:1/1){.stage .frame{width:min(calc(100cqw - 8px),calc(((100cqh - 34px)/2 - 24px)*4/3 + 24px))!important}}
+.stage.wide .frame{width:min(calc((100cqw - 40px)/2),calc((100cqh - 24px)*16/9 + 24px))!important}
+.pairs .world img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px}
+.pairs .world small{display:block;font-weight:600;opacity:.7;font-size:.8em}
+@media (max-aspect-ratio:1/1){.stage .frame{width:min(calc(100cqw - 8px),calc(((100cqh - 34px)/2 - 24px)*4/3 + 24px))!important}.stage.wide .frame{width:min(calc(100cqw - 8px),calc(((100cqh - 34px)/2 - 24px)*16/9 + 24px))!important}}
 @media (max-width:560px){.dots{gap:3px}.dots i{width:11px;height:11px;border-width:2px}.bar{gap:6px;padding:8px 10px}.ib{width:42px;height:42px}.timer{font-size:17px}}
 .mk{fill:none;stroke-width:4;transform-box:fill-box;transform-origin:center}
 .mkw{fill:none;stroke:#fff;stroke-width:9;transform-box:fill-box;transform-origin:center}
@@ -511,6 +518,16 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const day=()=>{if(!S.day||S.day.d!==today())S.day={d:today(),n:0,u:false};return S.day};
 if(!AGES[S.age])S.age='mini';
 
+/* ---------- Gemalte Bildpaare (levels/levels.json) ---------- */
+let PAIRS=[];
+const PAIR_AGE={mini:'Für Mini und Kinder',kids:'Für Mini und Kinder',pro:'Für Profis und Eltern',expert:'Für Profis und Eltern'};
+fetch('levels/levels.json').then(r=>r.ok?r.json():[]).then(l=>{PAIRS=Array.isArray(l)?l:[];if(screen==='menu')renderMenu()}).catch(()=>{});
+function buildPair(p){
+  const k=400/p.w,H=p.h*k;
+  return {pair:p,H,objs:[],diffs:p.diffs.map(d=>({x:d.x*k,y:d.y*k,r:d.r*k,op:d.op,text:d.text}))};
+}
+const pairSVG=(p,side,H)=>`<svg viewBox="0 0 400 ${H.toFixed(1)}" class="scene" role="img" aria-label="Suchbild ${esc(p.name)}"><image href="${side==='l'?p.a:p.b}" width="400" height="${H.toFixed(1)}"/><g class="hint"></g><g class="marks"></g><g class="miss"></g></svg>`;
+
 /* ---------- Level bauen ---------- */
 function build(theme,age,seed){
   const A=AGES[age],Th=THEMES[theme],r=rnd(seed*7919+age.length*131+theme.length);
@@ -559,6 +576,7 @@ function buildCustom(p){
 
 /* ---------- Was hat sich verändert? ---------- */
 function describe(d){
+  if(d.text)return d.text;
   const ty=T[d.t],N=cap(ty.de);
   switch(d.op){
     case 'remove':return N+' fehlt auf einem Bild.';
@@ -671,6 +689,8 @@ function renderMenu(){
   $('#storyB').innerHTML=`<div class="art"><div class="fx">${fox()}</div><div class="wu">${wuselSVG()}</div></div><div><b>Fips und die Zauberkamera</b><p>${done>=STORY.length?'Geschafft! Du kannst jedes Kapitel nochmals spielen.':done?`Weiter mit Kapitel ${done+1}: ${STORY[done].t}`:'Eine Geschichte in neun Suchbildern. Wer verzaubert nur Fips\' Fotos?'}</p><div class="prog" aria-label="${done} von ${STORY.length} Kapiteln"><i style="width:${done/STORY.length*100}%"></i></div></div>`;
   $('#worlds').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="world" data-theme="${k}">${sceneSVG(k,build(k,'kids',3).L,'pv'+k)}<b>${t.name}<em>Los!</em></b></button>`).join('');
   $('#mine').innerHTML=`<button class="world newP" id="newPuz">+ Neues Rätsel bauen</button>`+S.mine.map((p,i)=>`<div class="world" style="padding:0"><button class="world" data-mine="${i}" style="width:100%;box-shadow:none">${sceneSVG(p.theme,p.objs.map(o=>({...o,r:0})),'mp'+i)}<b>${esc(p.name)}<em>${Object.keys(p.mods).length} Unterschiede</em></b></button><button class="del" data-del="${i}" aria-label="Rätsel löschen">×</button></div>`).join('');
+  $('#pairSec').hidden=!PAIRS.length;
+  $('#pairs').innerHTML=PAIRS.map((p,i)=>`<button class="world" data-pair="${i}"><img src="${p.a}" alt="" loading="lazy"><b>${esc(p.name)}<em>Los!</em></b><small>${PAIR_AGE[p.ages&&p.ages[0]]||''}</small></button>`).join('');
   $('#albumB').textContent=`Sticker-Album (${S.stickers.length})`;
 }
 function renderStory(){
@@ -681,23 +701,25 @@ function renderStory(){
 /* ---------- Spiel ---------- */
 let st={mode:'free',theme:'farm',seed:1,found:[],who:[],hints:0,wrong:0,t0:0,done:false,act:0,turn:0,coop:false,ch:-1,custom:null},lvl=null;
 const PL=[{c:'#ff3b6b',d:'Rot'},{c:'#2f7de1',d:'Blau'}];
+window.FINDINO={get lvl(){return lvl},get st(){return st}};
 const pname=i=>(S.names[i]||'').trim()||PL[i].d;
 function startGame(cfg,resume){
   const dr=day();
   if(!resume&&S.set.limit&&dr.n>=S.set.limit&&!dr.u){pauseBox();return}
   const A=AGES[S.age];
-  Object.assign(st,{mode:cfg.mode,theme:cfg.theme,seed:cfg.seed||1,ch:cfg.ch??-1,custom:cfg.custom||null});
-  lvl=st.custom?buildCustom(st.custom):build(st.theme,S.age,st.seed);
+  Object.assign(st,{mode:cfg.mode,theme:cfg.theme||'farm',seed:cfg.seed||1,ch:cfg.ch??-1,custom:cfg.custom||null,pi:cfg.pi??-1});
+  lvl=st.mode==='pair'?buildPair(PAIRS[st.pi]):st.custom?buildCustom(st.custom):build(st.theme,S.age,st.seed);
   Object.assign(st,{found:resume?resume.filter(i=>i<lvl.diffs.length):[],who:[],hints:0,wrong:0,t0:performance.now(),done:false,act:performance.now(),turn:0,coop:S.mode==='duo'});
-  $('#wL').innerHTML=sceneSVG(st.theme,lvl.L,'l');
-  $('#wR').innerHTML=sceneSVG(st.theme,lvl.R,'r');
-  $('#gT').textContent=st.mode==='story'?`Kapitel ${st.ch+1}: ${STORY[st.ch].t}`:st.mode==='custom'?st.custom.name:THEMES[st.theme].name;
+  $('main.stage:not(.one)').classList.toggle('wide',!!lvl.pair);
+  $('#wL').innerHTML=lvl.pair?pairSVG(lvl.pair,'l',lvl.H):sceneSVG(st.theme,lvl.L,'l');
+  $('#wR').innerHTML=lvl.pair?pairSVG(lvl.pair,'r',lvl.H):sceneSVG(st.theme,lvl.R,'r');
+  $('#gT').textContent=st.mode==='story'?`Kapitel ${st.ch+1}: ${STORY[st.ch].t}`:st.mode==='custom'?st.custom.name:lvl.pair?lvl.pair.name:THEMES[st.theme].name;
   $('#gA').textContent=A.name+', '+A.sub;
   $('#timer').hidden=!A.timer||st.coop;
   $('#newB').hidden=st.mode!=='free';
   show('game');drawMarks(false);updHint();updTurn();
   const n=lvl.diffs.length;
-  const intro=st.mode==='free'?A.start:n===1?'Ein Unterschied hat sich versteckt. Findest du ihn?':`${cap(WORDS[n]||String(n))} Unterschiede haben sich versteckt. Findest du sie?`;
+  const intro=st.mode==='free'&&!lvl.pair?A.start:n===1?'Ein Unterschied hat sich versteckt. Findest du ihn?':`${cap(WORDS[n]||String(n))} Unterschiede haben sich versteckt. Findest du sie?`;
   $('#bub').textContent=st.coop?`${intro} ${pname(0)} fängt an.`:intro;
   speak([P(st.mode==='free'?'start_'+S.age:'start_any',intro)].concat(st.coop?[P('first_0',`${pname(0)} fängt an.`)]:[]));
 }
@@ -730,7 +752,7 @@ function found(i){
   const pk=Math.floor(Math.random()*PRAISE.length),p=PRAISE[pk];
   let txt=`${p} ${describe(d)}`;
   const head=[P('p'+pk),P('op_'+opKey(d.op),describe(d))],extra=[];
-  if(S.set.learn){const w=T[d.t][S.set.learn];extra.push(P('learn_'+S.set.learn),P(S.set.learn+'_'+d.t));txt+=` (${S.set.learn==='fr'?'Französisch':'Englisch'}: ${w})`}
+  if(S.set.learn&&d.t){const w=T[d.t][S.set.learn];extra.push(P('learn_'+S.set.learn),P(S.set.learn+'_'+d.t));txt+=` (${S.set.learn==='fr'?'Französisch':'Englisch'}: ${w})`}
   if(!left){$('#bub').textContent=txt;speak(head.concat(extra));setTimeout(win,extra.length?2600:1400);st.done=true;return}
   const rest=left===1?'Nur noch einer!':`Noch ${WORDS[left]||left}.`;
   const turnTxt=st.coop?` Jetzt ist ${pname(st.turn)} dran.`:'';
@@ -774,10 +796,11 @@ function win(){
   let stk;
   const final=st.mode==='story'&&st.ch===STORY.length-1;
   if(final)stk={t:'wusel',h:205,sa:60,l:96,d:0};
+  else if(lvl.pair){const ks=Object.keys(T).filter(t=>t!=='wusel'&&Array.isArray(T[t].h)),t=ks[Math.floor(Math.random()*ks.length)],ty=T[t];stk={t,h:Math.round(ty.h[0]),sa:ty.s,l:ty.l,d:ty.d[0]}}
   else{const o=lvl.objs[Math.floor(Math.random()*lvl.objs.length)];stk={t:o.t,h:Math.round(o.h),sa:o.sa,l:o.l,d:o.d}}
   S.stickers.push(stk);if(S.stickers.length>120)S.stickers.shift();
   let rec='';
-  if(A.timer&&!st.coop&&st.mode==='free'){const key=st.theme,b=S.best[key];if(!b||ms<b)S.best[key]=ms;rec=`Zeit: ${fmt(ms)} · Bestzeit: ${fmt(S.best[key])}${b&&ms<b?' · Neuer Rekord!':''}`}
+  if(A.timer&&!st.coop&&(st.mode==='free'||st.mode==='pair')){const key=st.mode==='pair'?'pair'+st.pi:st.theme,b=S.best[key];if(!b||ms<b)S.best[key]=ms;rec=`Zeit: ${fmt(ms)} · Bestzeit: ${fmt(S.best[key])}${b&&ms<b?' · Neuer Rekord!':''}`}
   let duo='';
   if(st.coop){const c=[0,1].map(p=>st.who.filter(w=>w===p).length);duo=`${esc(pname(0))}: ${c[0]} · ${esc(pname(1))}: ${c[1]}`}
   if(st.mode==='story'&&st.ch+1>S.story)S.story=st.ch+1;
@@ -791,7 +814,7 @@ function win(){
   }
   const head=st.coop?'Zusammen geschafft!':'Alle gefunden!';
   const wid=st.coop?'win_duo':'win';$('#bub').textContent=PH[wid];speak([P(wid)]);
-  box(`<h3>${head}</h3><div class="stars">${starsSVG(k)}</div>${duo?`<p><b>${duo}</b></p>`:''}${rec?`<p><b>${rec}</b></p>`:''}<p>Neuer Sticker für dein Album:</p><div class="big">${stickerSVG(stk)}</div><div class="row"><button class="pill" data-act="menu">Menü</button><button class="pill" data-act="album">Album</button><button class="pill go" data-act="${st.mode==='custom'?'again':'next'}">${st.mode==='custom'?'Nochmals spielen':'Nächstes Bild'}</button></div>`);
+  box(`<h3>${head}</h3><div class="stars">${starsSVG(k)}</div>${duo?`<p><b>${duo}</b></p>`:''}${rec?`<p><b>${rec}</b></p>`:''}<p>Neuer Sticker für dein Album:</p><div class="big">${stickerSVG(stk)}</div><div class="row"><button class="pill" data-act="menu">Menü</button><button class="pill" data-act="album">Album</button><button class="pill go" data-act="${st.mode==='custom'?'again':st.mode==='pair'?'nextpair':'next'}">${st.mode==='custom'?'Nochmals spielen':'Nächstes Bild'}</button></div>`);
 }
 function storyIntro(i){
   const c=STORY[i];
@@ -901,6 +924,7 @@ function pauseBox(){
 $('#ages').addEventListener('click',e=>{const b=e.target.closest('[data-age]');if(!b)return;S.age=b.dataset.age;save();$$('.age').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;save();$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#names').hidden=S.mode!=='duo'});
 ['n1','n2'].forEach((id,i)=>$('#'+id).addEventListener('input',e=>{S.names[i]=e.target.value;save()}));
+$('#pairs').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b)return;audioInit();startGame({mode:'pair',pi:+b.dataset.pair})});
 $('#worlds').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;audioInit();startGame({mode:'free',theme:b.dataset.theme,seed:Math.floor(Math.random()*1e6)})});
 $('#mine').addEventListener('click',e=>{
   if(e.target.closest('#newPuz')){openEditor();return}
@@ -930,6 +954,7 @@ $('#ov').addEventListener('click',e=>{
   else if(a==='menu'){closeBox();show('menu')}
   else if(a==='map'){closeBox();show('story')}
   else if(a==='next'){closeBox();startGame({mode:'free',theme:st.theme,seed:st.seed+1})}
+  else if(a==='nextpair'){closeBox();startGame({mode:'pair',pi:(st.pi+1)%PAIRS.length})}
   else if(a==='again'){closeBox();startGame({mode:'custom',theme:st.theme,custom:st.custom})}
   else if(a==='nextch'){closeBox();show('story');storyIntro(st.ch+1)}
   else if(a==='play'){const i=+b.dataset.ch;closeBox();startGame({mode:'story',theme:STORY[i].w,seed:500+i*17,ch:i})}

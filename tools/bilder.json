@@ -1,0 +1,319 @@
+[
+ {
+  "id": "hof1",
+  "name": "Bauernhof",
+  "file": "tools/quelle/bauernhof.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     290,
+     15,
+     645,
+     255
+    ],
+    "select": {
+     "hue": [
+      340,
+      18
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 52,
+     "valMul": 1.1
+    },
+    "text": "Die Äpfel sind gelb."
+   },
+   {
+    "box": [
+     960,
+     470,
+     1212,
+     672
+    ],
+    "select": {
+     "hue": [
+      330,
+      25
+     ],
+     "minSat": 0.12,
+     "minVal": 0.45
+    },
+    "change": {
+     "hue": 200,
+     "satMul": 1.3
+    },
+    "text": "Das Schwein ist blau."
+   },
+   {
+    "box": [
+     562,
+     322,
+     710,
+     440
+    ],
+    "select": {
+     "hue": [
+      240,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 125
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     0,
+     0,
+     322,
+     362
+    ],
+    "select": {
+     "hue": [
+      345,
+      16
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Scheune ist blau."
+   },
+   {
+    "box": [
+     648,
+     30,
+     785,
+     105
+    ],
+    "select": {
+     "maxSat": 0.2,
+     "minVal": 0.8
+    },
+    "change": {
+     "erase": true,
+     "grow": 7,
+     "refHue": [
+      185,
+      235
+     ]
+    },
+    "text": "Eine Wolke fehlt."
+   },
+   {
+    "box": [
+     995,
+     135,
+     1228,
+     218
+    ],
+    "select": {
+     "hue": [
+      340,
+      20
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 225
+    },
+    "text": "Die Blumen am Balkon sind blau."
+   }
+  ]
+ },
+ {
+  "id": "alp1",
+  "name": "Alpdorf",
+  "file": "tools/quelle/alpdorf.png",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "box": [
+     505,
+     283,
+     618,
+     392
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 195
+    },
+    "text": "Fips' Mütze ist blau."
+   },
+   {
+    "box": [
+     212,
+     195,
+     332,
+     246
+    ],
+    "select": {
+     "hue": [
+      125,
+      200
+     ],
+     "minSat": 0.25
+    },
+    "change": {
+     "hue": 2,
+     "satMul": 1.2
+    },
+    "text": "Die Fensterläden sind rot."
+   },
+   {
+    "box": [
+     148,
+     538,
+     208,
+     602
+    ],
+    "select": {
+     "hue": [
+      38,
+      68
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 195
+    },
+    "text": "Das Küken ist blau."
+   },
+   {
+    "box": [
+     893,
+     152,
+     1028,
+     298
+    ],
+    "select": {
+     "hue": [
+      12,
+      42
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "sat": 0.04
+    },
+    "text": "Die Ziege hat graue Flecken."
+   },
+   {
+    "box": [
+     464,
+     15,
+     610,
+     80
+    ],
+    "select": {
+     "maxSat": 0.2,
+     "minVal": 0.85
+    },
+    "change": {
+     "erase": true,
+     "grow": 7,
+     "refHue": [
+      185,
+      235
+     ]
+    },
+    "text": "Eine Wolke fehlt."
+   },
+   {
+    "box": [
+     665,
+     372,
+     728,
+     422
+    ],
+    "select": {
+     "hue": [
+      340,
+      18
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 50,
+     "valMul": 1.15
+    },
+    "text": "Die Blumen im Topf sind gelb."
+   },
+   {
+    "box": [
+     52,
+     18,
+     98,
+     58
+    ],
+    "select": {
+     "hue": [
+      340,
+      18
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 95
+    },
+    "text": "Ein Apfel ist grün."
+   },
+   {
+    "box": [
+     172,
+     338,
+     218,
+     392
+    ],
+    "select": {
+     "hue": [
+      30,
+      62
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "sat": 0.05,
+     "valMul": 1.1
+    },
+    "text": "Die Kuhglocke ist silbern."
+   },
+   {
+    "box": [
+     300,
+     100,
+     378,
+     152
+    ],
+    "select": {
+     "hue": [
+      340,
+      18
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 225
+    },
+    "text": "Die Balkonblumen sind blau."
+   }
+  ]
+ }
+]

@@ -10,7 +10,7 @@ select: welche Pixel in der Box betroffen sind
 change: {"hue": neuer Farbton in Grad} oder {"shift": Grad}, optional "sat", "valMul"
 Ergebnis: www/levels/<id>_a.jpg, <id>_b.jpg und www/levels/levels.json (Trefferflächen aus den tatsächlich geänderten Pixeln).
 """
-import json, os, urllib.request, io
+import json, os
 import numpy as np
 from PIL import Image
 
@@ -51,8 +51,7 @@ def in_hue(h, lo, hi):
 
 levels = []
 for lv in cfg:
-    req = urllib.request.Request(lv['url'], headers={'User-Agent': 'findino-build'})
-    img = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).convert('RGB')
+    img = Image.open(lv['file']).convert('RGB')
     W, H = img.size
     a = np.asarray(img).astype(np.float64) / 255
     b = a.copy()
@@ -67,6 +66,32 @@ for lv in cfg:
         m &= (s >= sel.get('minSat', 0)) & (s <= sel.get('maxSat', 1))
         m &= (v >= sel.get('minVal', 0)) & (v <= sel.get('maxVal', 1))
         ch = d['change']
+        if ch.get('erase'):
+            # Objekt entfernen: Maske etwas ausweiten, Zeile für Zeile mit dem Median der übrigen Pixel füllen
+            from PIL import ImageFilter
+            mm = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(ch.get('grow', 5)))) > 0
+            if 'refHue' in ch:  # Kanten anderer Objekte (Dach, Blätter) schützen
+                mm &= ~((s > 0.25) & ~in_hue(h, *ch['refHue'])) & (v > 0.5)
+            ok = ~mm
+            if 'refHue' in ch: ok &= in_hue(h, *ch['refHue']) & (s > 0.15)
+            src = reg.copy()
+            for yy in range(reg.shape[0]):
+                if not mm[yy].any(): continue
+                k = 0
+                while True:
+                    lo, hi = max(0, yy - k), min(reg.shape[0], yy + k + 1)
+                    keep = ok[lo:hi]
+                    if keep.sum() > 12 or k > reg.shape[0]: break
+                    k += 2
+                reg[yy, mm[yy]] = np.median(src[lo:hi][keep], axis=0)
+            reg = np.asarray(Image.fromarray((reg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0))).astype(np.float64) / 255 if False else reg
+            b[y0:y1, x0:x1] = reg
+            m = mm
+            ys, xs = np.nonzero(m); n = len(xs)
+            qx0, qx1 = np.percentile(xs, [3, 97]) + x0; qy0, qy1 = np.percentile(ys, [3, 97]) + y0
+            cx, cy = (qx0 + qx1) / 2, (qy0 + qy1) / 2; r = max(qx1 - qx0, qy1 - qy0) / 2 * 1.1
+            diffs.append({'x': round(cx, 1), 'y': round(cy, 1), 'r': round(max(r, W * 0.035), 1), 'text': d['text'], 'op': 'remove'})
+            print(f'✓ {lv["id"]}: {d["text"]} ({n} Pixel entfernt)'); continue
         nh = np.full_like(h, ch['hue']) if 'hue' in ch else h + ch.get('shift', 0)
         ns = np.clip(s * ch.get('satMul', 1) if 'sat' not in ch else np.full_like(s, ch['sat']), 0, 1)
         nv = np.clip(v * ch.get('valMul', 1), 0, 1)
