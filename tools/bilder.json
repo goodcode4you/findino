@@ -1092,24 +1092,24 @@
    },
    {
     "box": [
-     290,
-     50,
-     395,
-     155
+     1127,
+     302,
+     1156,
+     337
     ],
     "select": {
      "hue": [
-      30,
-      70
+      28,
+      62
      ],
-     "minSat": 0.1,
+     "minSat": 0.3,
      "minVal": 0.72
     },
     "change": {
-     "erase": true,
-     "grow": 17
+     "hue": 200,
+     "satMul": 1.2
     },
-    "text": "Der Mond fehlt."
+    "text": "Die Lampe an der Scheune leuchtet blau."
    },
    {
     "box": [
@@ -1590,23 +1590,22 @@
   "diffs": [
    {
     "box": [
-     650,
-     30,
-     895,
-     182
+     1012,
+     78,
+     1222,
+     197
     ],
     "select": {
-     "notHue": [
-      195,
-      255
+     "hue": [
+      300,
+      50
      ],
-     "minVal": 0.3
+     "minSat": 0.15
     },
     "change": {
-     "erase": true,
-     "grow": 15
+     "hue": 130
     },
-    "text": "Der Komet fehlt."
+    "text": "Der Ringplanet ist grün."
    },
    {
     "box": [
@@ -2154,24 +2153,22 @@
   "diffs": [
    {
     "box": [
-     828,
-     58,
-     957,
-     187
+     818,
+     48,
+     966,
+     196
     ],
     "select": {
      "hue": [
-      0,
+      340,
       40
      ],
-     "minSat": 0.25,
-     "minVal": 0.3
+     "minSat": 0.12
     },
     "change": {
-     "erase": true,
-     "grow": 13
+     "hue": 215
     },
-    "text": "Der rote Planet fehlt."
+    "text": "Der rote Planet ist blau."
    },
    {
     "box": [
@@ -2941,6 +2938,1171 @@
      "satMul": 1.3
     },
     "text": "Der Koffer ist rot."
+   }
+  ]
+ },
+ {
+  "id": "meer5",
+  "name": "Im Aquarium",
+  "file": "tools/quelle/f9.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     278,
+     28,
+     412,
+     152
+    ],
+    "select": {
+     "hue": [
+      38,
+      65
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 320
+    },
+    "text": "Die Ente ist rosa."
+   },
+   {
+    "box": [
+     138,
+     188,
+     327,
+     307
+    ],
+    "select": {
+     "hue": [
+      5,
+      35
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der Clownfisch ist blau."
+   },
+   {
+    "box": [
+     818,
+     153,
+     952,
+     322
+    ],
+    "select": {
+     "notHue": [
+      180,
+      212
+     ]
+    },
+    "change": {
+     "erase": true,
+     "grow": 9,
+     "refHue": [
+      180,
+      212
+     ],
+     "protect": false
+    },
+    "text": "Die Qualle fehlt."
+   },
+   {
+    "box": [
+     1028,
+     158,
+     1174,
+     252
+    ],
+    "select": {
+     "hue": [
+      200,
+      250
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 0
+    },
+    "text": "Der blaue Fisch ist rot."
+   },
+   {
+    "box": [
+     1010,
+     268,
+     1102,
+     432
+    ],
+    "select": {
+     "hue": [
+      32,
+      60
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Das Seepferdchen ist grün."
+   },
+   {
+    "box": [
+     108,
+     388,
+     367,
+     542
+    ],
+    "select": {
+     "hue": [
+      50,
+      115
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Die Schildkröte ist blau."
+   }
+  ]
+ },
+ {
+  "id": "all5",
+  "name": "Alien-Markt",
+  "file": "tools/quelle/f10.png",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "box": [
+     83,
+     393,
+     217,
+     522
+    ],
+    "select": {
+     "hue": [
+      180,
+      250
+     ],
+     "minSat": 0.08
+    },
+    "change": {
+     "hue": 25,
+     "sat": 0.65
+    },
+    "text": "Der Tintenfisch ist orange."
+   },
+   {
+    "box": [
+     530,
+     100,
+     595,
+     160
+    ],
+    "select": {
+     "hue": [
+      20,
+      60
+     ],
+     "minSat": 0.15,
+     "minVal": 0.7
+    },
+    "change": {
+     "erase": true,
+     "grow": 11
+    },
+    "text": "Die kleine Sonne fehlt."
+   },
+   {
+    "box": [
+     393,
+     318,
+     467,
+     427
+    ],
+    "select": {
+     "hue": [
+      250,
+      310
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Das lila Fellwesen ist grün."
+   },
+   {
+    "box": [
+     0,
+     283,
+     292,
+     402
+    ],
+    "select": {
+     "hue": [
+      345,
+      25
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Ein Sonnendach ist blau gestreift."
+   },
+   {
+    "box": [
+     918,
+     253,
+     1107,
+     312
+    ],
+    "select": {
+     "hue": [
+      160,
+      205
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 285
+    },
+    "text": "Ein Sonnendach ist lila gestreift."
+   },
+   {
+    "box": [
+     476,
+     468,
+     570,
+     512
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     838,
+     148,
+     957,
+     212
+    ],
+    "select": {
+     "hue": [
+      10,
+      40
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Das orange Ufo ist blau."
+   },
+   {
+    "box": [
+     963,
+     448,
+     1032,
+     582
+    ],
+    "select": {
+     "hue": [
+      255,
+      330
+     ],
+     "minSat": 0.15
+    },
+    "change": {
+     "hue": 30,
+     "sat": 0.6
+    },
+    "text": "Ein Ausserirdischer ist braun."
+   },
+   {
+    "box": [
+     313,
+     598,
+     382,
+     692
+    ],
+    "select": {
+     "hue": [
+      60,
+      140
+     ],
+     "minSat": 0.25
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Das kleine Männchen unten ist blau."
+   }
+  ]
+ },
+ {
+  "id": "all6",
+  "name": "Raketenstart",
+  "file": "tools/quelle/f11.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     813,
+     58,
+     1062,
+     537
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Rakete ist blau."
+   },
+   {
+    "box": [
+     455,
+     295,
+     575,
+     360
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     658,
+     288,
+     702,
+     327
+    ],
+    "select": {
+     "hue": [
+      38,
+      66
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Das mittlere Ampellicht ist blau."
+   },
+   {
+    "box": [
+     1158,
+     248,
+     1252,
+     302
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Der Windsack ist grün."
+   },
+   {
+    "box": [
+     778,
+     568,
+     937,
+     692
+    ],
+    "select": {
+     "hue": [
+      18,
+      48
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 120,
+     "satMul": 0.8
+    },
+    "text": "Die Kiste ist grün."
+   },
+   {
+    "box": [
+     128,
+     343,
+     282,
+     452
+    ],
+    "select": {
+     "hue": [
+      18,
+      45
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "sat": 0.05
+    },
+    "text": "Der Hund ist grau."
+   }
+  ]
+ },
+ {
+  "id": "meer6",
+  "name": "Piratenwrack",
+  "file": "tools/quelle/f12.png",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "box": [
+     750,
+     5,
+     847,
+     80
+    ],
+    "select": {
+     "maxVal": 0.38
+    },
+    "change": {
+     "hue": 0,
+     "sat": 0.75,
+     "valMul": 2.4
+    },
+    "text": "Die Piratenflagge ist rot."
+   },
+   {
+    "box": [
+     1138,
+     52,
+     1212,
+     142
+    ],
+    "select": {
+     "maxSat": 0.45
+    },
+    "change": {
+     "erase": true,
+     "grow": 9
+    },
+    "text": "Eine Qualle fehlt."
+   },
+   {
+    "box": [
+     368,
+     203,
+     462,
+     252
+    ],
+    "select": {
+     "minSat": 0.3,
+     "notHue": [
+      180,
+      205
+     ]
+    },
+    "change": {
+     "shift": 150
+    },
+    "text": "Ein Papageifisch hat andere Farben."
+   },
+   {
+    "box": [
+     243,
+     223,
+     292,
+     252
+    ],
+    "select": {
+     "hue": [
+      5,
+      35
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der kleine Clownfisch ist blau."
+   },
+   {
+    "box": [
+     1043,
+     553,
+     1122,
+     612
+    ],
+    "select": {
+     "hue": [
+      345,
+      22
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 275
+    },
+    "text": "Die Krabbe ist lila."
+   },
+   {
+    "box": [
+     413,
+     433,
+     467,
+     482
+    ],
+    "select": {
+     "hue": [
+      5,
+      38
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Ein Seestern ist blau."
+   },
+   {
+    "box": [
+     788,
+     143,
+     882,
+     192
+    ],
+    "select": {
+     "hue": [
+      60,
+      140
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Die Schildkröte ist blau."
+   },
+   {
+    "box": [
+     503,
+     528,
+     562,
+     557
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     803,
+     563,
+     957,
+     682
+    ],
+    "select": {
+     "hue": [
+      15,
+      40
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 210
+    },
+    "text": "Die vordere Schatzkiste ist blau."
+   }
+  ]
+ },
+ {
+  "id": "hof3",
+  "name": "Herbstwald",
+  "file": "tools/quelle/f13.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     553,
+     68,
+     772,
+     242
+    ],
+    "select": {
+     "hue": [
+      190,
+      240
+     ],
+     "minSat": 0.25
+    },
+    "change": {
+     "hue": 0
+    },
+    "text": "Der Drachen ist rot."
+   },
+   {
+    "box": [
+     233,
+     578,
+     352,
+     692
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der Pilz ist blau."
+   },
+   {
+    "box": [
+     226,
+     493,
+     284,
+     550
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 100
+    },
+    "text": "Der Apfel ist grün."
+   },
+   {
+    "box": [
+     443,
+     280,
+     572,
+     352
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     1018,
+     58,
+     1132,
+     232
+    ],
+    "select": {
+     "hue": [
+      15,
+      50
+     ],
+     "minSat": 0.1,
+     "maxSat": 0.45,
+     "minVal": 0.45
+    },
+    "change": {
+     "hue": 210,
+     "sat": 0.4
+    },
+    "text": "Die Eule ist blau."
+   },
+   {
+    "box": [
+     798,
+     328,
+     948,
+     492
+    ],
+    "select": {
+     "hue": [
+      8,
+      30
+     ],
+     "minSat": 0.55
+    },
+    "change": {
+     "sat": 0.05,
+     "valMul": 1.05
+    },
+    "text": "Das Eichhörnchen ist grau."
+   }
+  ]
+ },
+ {
+  "id": "alp5",
+  "name": "Bergbahnhof",
+  "file": "tools/quelle/f14.png",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "box": [
+     538,
+     328,
+     852,
+     472
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Wagen sind blau."
+   },
+   {
+    "box": [
+     878,
+     98,
+     1172,
+     262
+    ],
+    "select": {
+     "hue": [
+      340,
+      25
+     ],
+     "minSat": 0.22
+    },
+    "change": {
+     "hue": 50,
+     "valMul": 1.1
+    },
+    "text": "Die Gondeln sind gelb."
+   },
+   {
+    "box": [
+     138,
+     360,
+     317,
+     402
+    ],
+    "select": {
+     "hue": [
+      345,
+      25
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 130
+    },
+    "text": "Das Kiosk-Dach ist grün gestreift."
+   },
+   {
+    "box": [
+     98,
+     598,
+     282,
+     702
+    ],
+    "select": {
+     "hue": [
+      15,
+      45
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 210
+    },
+    "text": "Die Bank vorne ist blau."
+   },
+   {
+    "box": [
+     1153,
+     458,
+     1262,
+     522
+    ],
+    "select": {
+     "hue": [
+      15,
+      45
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 120,
+     "satMul": 0.8
+    },
+    "text": "Die Bank hinten ist grün."
+   },
+   {
+    "box": [
+     23,
+     373,
+     67,
+     447
+    ],
+    "select": {
+     "hue": [
+      30,
+      58
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "sat": 0.05,
+     "valMul": 1.1
+    },
+    "text": "Die Glocke ist silbern."
+   },
+   {
+    "box": [
+     468,
+     510,
+     557,
+     557
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     323,
+     513,
+     362,
+     562
+    ],
+    "select": {
+     "hue": [
+      0,
+      30
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der Schal der Gans ist blau."
+   }
+  ]
+ },
+ {
+  "id": "all7",
+  "name": "Sternen-Tiere",
+  "file": "tools/quelle/f15.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     678,
+     78,
+     852,
+     247
+    ],
+    "select": {
+     "hue": [
+      38,
+      64
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 320
+    },
+    "text": "Der Mond ist rosa."
+   },
+   {
+    "box": [
+     858,
+     223,
+     1137,
+     382
+    ],
+    "select": {
+     "hue": [
+      28,
+      58
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Der Ringplanet ist grün."
+   },
+   {
+    "box": [
+     73,
+     418,
+     202,
+     547
+    ],
+    "select": {
+     "hue": [
+      190,
+      245
+     ],
+     "minSat": 0.15,
+     "minVal": 0.5
+    },
+    "change": {
+     "hue": 25,
+     "satMul": 1.3
+    },
+    "text": "Der blaue Planet ist orange."
+   },
+   {
+    "box": [
+     193,
+     528,
+     347,
+     667
+    ],
+    "select": {
+     "hue": [
+      345,
+      15
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Die Rakete ist grün."
+   },
+   {
+    "box": [
+     563,
+     276,
+     667,
+     337
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     935,
+     38,
+     1215,
+     172
+    ],
+    "select": {
+     "hue": [
+      22,
+      62
+     ],
+     "minSat": 0.22,
+     "minVal": 0.4
+    },
+    "change": {
+     "hue": 195
+    },
+    "text": "Der Komet ist blau."
+   }
+  ]
+ },
+ {
+  "id": "alp6",
+  "name": "Am Bergsee",
+  "file": "tools/quelle/f16.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     323,
+     503,
+     597,
+     672
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Das Boot ist blau."
+   },
+   {
+    "box": [
+     998,
+     228,
+     1262,
+     362
+    ],
+    "select": {
+     "hue": [
+      35,
+      62
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 0
+    },
+    "text": "Das Zelt ist rot."
+   },
+   {
+    "box": [
+     830,
+     443,
+     907,
+     502
+    ],
+    "select": {
+     "hue": [
+      38,
+      64
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Das Entlein ist blau."
+   },
+   {
+    "box": [
+     248,
+     226,
+     360,
+     292
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     672,
+     38,
+     968,
+     132
+    ],
+    "select": {
+     "maxSat": 0.12,
+     "minVal": 0.88
+    },
+    "change": {
+     "erase": true,
+     "grow": 11
+    },
+    "text": "Die Wolke fehlt."
+   },
+   {
+    "box": [
+     1162,
+     358,
+     1228,
+     422
+    ],
+    "select": {
+     "hue": [
+      10,
+      55
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Das Feuer ist blau."
    }
   ]
  }
