@@ -940,5 +940,771 @@
     "text": "Der Tintenfisch ist rosa."
    }
   ]
+ },
+ {
+  "id": "k1",
+  "name": "Die Zauberkamera",
+  "file": "tools/quelle/k1.png",
+  "ages": [
+   "story"
+  ],
+  "diffs": [
+   {
+    "box": [
+     143,
+     438,
+     242,
+     548
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der Eimer ist blau."
+   },
+   {
+    "box": [
+     93,
+     168,
+     288,
+     302
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Die Scheune ist grün."
+   },
+   {
+    "box": [
+     448,
+     276,
+     578,
+     347
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     666,
+     538,
+     842,
+     682
+    ],
+    "select": {
+     "maxSat": 0.22,
+     "minVal": 0.45
+    },
+    "change": {
+     "hue": 48,
+     "sat": 0.6
+    },
+    "text": "Die Giesskanne ist gelb."
+   },
+   {
+    "box": [
+     908,
+     543,
+     977,
+     607
+    ],
+    "select": {
+     "hue": [
+      18,
+      48
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 280
+    },
+    "text": "Ein Schmetterling ist lila."
+   },
+   {
+    "box": [
+     980,
+     570,
+     1062,
+     640
+    ],
+    "select": {
+     "hue": [
+      345,
+      25
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Mohnblume ist blau."
+   }
+  ]
+ },
+ {
+  "id": "k2",
+  "name": "Am Abend",
+  "file": "tools/quelle/k2.png",
+  "ages": [
+   "story"
+  ],
+  "diffs": [
+   {
+    "box": [
+     280,
+     268,
+     502,
+     442
+    ],
+    "select": {
+     "hue": [
+      58,
+      150
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der Traktor ist blau."
+   },
+   {
+    "box": [
+     290,
+     50,
+     395,
+     155
+    ],
+    "select": {
+     "hue": [
+      30,
+      70
+     ],
+     "minSat": 0.1,
+     "minVal": 0.72
+    },
+    "change": {
+     "erase": true,
+     "grow": 17
+    },
+    "text": "Der Mond fehlt."
+   },
+   {
+    "box": [
+     518,
+     348,
+     652,
+     417
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     998,
+     438,
+     1082,
+     557
+    ],
+    "select": {
+     "hue": [
+      14,
+      38
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 210
+    },
+    "text": "Ein Huhn ist blau."
+   },
+   {
+    "box": [
+     722,
+     443,
+     917,
+     512
+    ],
+    "select": {
+     "hue": [
+      12,
+      42
+     ],
+     "minSat": 0.25
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Das Brunnendach ist grün."
+   },
+   {
+    "box": [
+     933,
+     133,
+     1082,
+     232
+    ],
+    "select": {
+     "hue": [
+      8,
+      34
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 212
+    },
+    "text": "Die Fensterläden sind blau."
+   }
+  ]
+ },
+ {
+  "id": "k3",
+  "name": "Bei den Krabben",
+  "file": "tools/quelle/k3.png",
+  "ages": [
+   "story"
+  ],
+  "diffs": [
+   {
+    "box": [
+     268,
+     192,
+     416,
+     304
+    ],
+    "select": {
+     "notHue": [
+      170,
+      220
+     ]
+    },
+    "change": {
+     "erase": true,
+     "grow": 9,
+     "refHue": [
+      170,
+      220
+     ],
+     "protect": false
+    },
+    "text": "Der gelbe Fisch fehlt."
+   },
+   {
+    "box": [
+     133,
+     352,
+     392,
+     562
+    ],
+    "select": {
+     "hue": [
+      350,
+      22
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 275
+    },
+    "text": "Die grosse Krabbe ist lila."
+   },
+   {
+    "box": [
+     918,
+     383,
+     1032,
+     487
+    ],
+    "select": {
+     "hue": [
+      250,
+      325
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 140
+    },
+    "text": "Der Seeigel ist grün."
+   },
+   {
+    "box": [
+     883,
+     483,
+     947,
+     512
+    ],
+    "select": {
+     "hue": [
+      70,
+      170
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 0,
+     "satMul": 1.3
+    },
+    "text": "Die Fahne ist rot."
+   },
+   {
+    "box": [
+     503,
+     596,
+     617,
+     690
+    ],
+    "select": {
+     "hue": [
+      5,
+      38
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 210
+    },
+    "text": "Die Muschel ist blau."
+   },
+   {
+    "box": [
+     548,
+     253,
+     682,
+     312
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   }
+  ]
+ },
+ {
+  "id": "k4",
+  "name": "Die grosse Blase",
+  "file": "tools/quelle/k4.png",
+  "ages": [
+   "story"
+  ],
+  "diffs": [
+   {
+    "box": [
+     460,
+     183,
+     588,
+     328
+    ],
+    "select": {
+     "notHue": [
+      168,
+      193
+     ]
+    },
+    "change": {
+     "erase": true,
+     "grow": 11,
+     "refHue": [
+      168,
+      193
+     ],
+     "protect": false
+    },
+    "text": "Die Qualle fehlt."
+   },
+   {
+    "box": [
+     58,
+     362,
+     352,
+     562
+    ],
+    "select": {
+     "hue": [
+      50,
+      115
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Die Schildkröte ist blau."
+   },
+   {
+    "box": [
+     998,
+     543,
+     1152,
+     667
+    ],
+    "select": {
+     "hue": [
+      5,
+      38
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 280
+    },
+    "text": "Der Seestern ist lila."
+   },
+   {
+    "box": [
+     1138,
+     268,
+     1272,
+     452
+    ],
+    "select": {
+     "hue": [
+      55,
+      172
+     ],
+     "minSat": 0.12,
+     "maxVal": 0.85
+    },
+    "change": {
+     "hue": 28,
+     "sat": 0.6
+    },
+    "text": "Das Seegras ist orange."
+   },
+   {
+    "box": [
+     498,
+     392,
+     585,
+     428
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     640,
+     124,
+     694,
+     178
+    ],
+    "select": {
+     "maxSat": 0.4,
+     "minVal": 0.62
+    },
+    "change": {
+     "erase": true,
+     "grow": 7,
+     "refHue": [
+      175,
+      225
+     ],
+     "protect": false
+    },
+    "text": "Eine Blase fehlt."
+   }
+  ]
+ },
+ {
+  "id": "k5",
+  "name": "Das Marsmännchen",
+  "file": "tools/quelle/k5.png",
+  "ages": [
+   "story"
+  ],
+  "diffs": [
+   {
+    "box": [
+     396,
+     34,
+     468,
+     104
+    ],
+    "select": {
+     "minVal": 0.3,
+     "maxSat": 0.5
+    },
+    "change": {
+     "erase": true,
+     "grow": 13
+    },
+    "text": "Ein Mond fehlt."
+   },
+   {
+    "box": [
+     668,
+     313,
+     882,
+     637
+    ],
+    "select": {
+     "hue": [
+      60,
+      140
+     ],
+     "minSat": 0.25
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Das Marsmännchen ist blau."
+   },
+   {
+    "box": [
+     1098,
+     108,
+     1212,
+     332
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Rakete ist blau."
+   },
+   {
+    "box": [
+     976,
+     322,
+     1066,
+     382
+    ],
+    "select": {
+     "hue": [
+      175,
+      235
+     ],
+     "minSat": 0.1,
+     "maxSat": 0.42,
+     "minVal": 0.55
+    },
+    "change": {
+     "hue": 320,
+     "satMul": 1.5
+    },
+    "text": "Die Kuppel vom Ufo ist rosa."
+   },
+   {
+    "box": [
+     58,
+     293,
+     277,
+     362
+    ],
+    "select": {
+     "hue": [
+      28,
+      66
+     ],
+     "minSat": 0.2,
+     "minVal": 0.5
+    },
+    "change": {
+     "hue": 205,
+     "satMul": 1.3
+    },
+    "text": "Die Fenster leuchten blau."
+   },
+   {
+    "box": [
+     473,
+     256,
+     602,
+     332
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.18
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   }
+  ]
+ },
+ {
+  "id": "k6",
+  "name": "Hinter dem Mond",
+  "file": "tools/quelle/k6.png",
+  "ages": [
+   "story"
+  ],
+  "diffs": [
+   {
+    "box": [
+     650,
+     30,
+     895,
+     182
+    ],
+    "select": {
+     "notHue": [
+      195,
+      255
+     ],
+     "minVal": 0.3
+    },
+    "change": {
+     "erase": true,
+     "grow": 15
+    },
+    "text": "Der Komet fehlt."
+   },
+   {
+    "box": [
+     76,
+     328,
+     197,
+     547
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Rakete ist blau."
+   },
+   {
+    "box": [
+     980,
+     503,
+     1047,
+     622
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Die Thermoskanne ist grün."
+   },
+   {
+    "box": [
+     813,
+     563,
+     1132,
+     667
+    ],
+    "select": {
+     "hue": [
+      345,
+      20
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Decke ist blau kariert."
+   },
+   {
+    "box": [
+     838,
+     163,
+     967,
+     287
+    ],
+    "select": {
+     "hue": [
+      35,
+      65
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 325
+    },
+    "text": "Der Stern ist rosa."
+   },
+   {
+    "box": [
+     268,
+     493,
+     372,
+     572
+    ],
+    "select": {
+     "hue": [
+      200,
+      290
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 0,
+     "satMul": 1.5,
+     "valMul": 1.15
+    },
+    "text": "Die Fahne ist rot."
+   }
+  ]
  }
 ]

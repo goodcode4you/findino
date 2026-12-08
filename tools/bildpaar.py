@@ -67,6 +67,8 @@ for lv in cfg:
         m &= (s >= sel.get('minSat', 0)) & (s <= sel.get('maxSat', 1))
         m &= (v >= sel.get('minVal', 0)) & (v <= sel.get('maxVal', 1))
         ch = d['change']
+        if m.sum() < d.get('minPx', 120):
+            print(f'⚠ {lv["id"]}: Unterschied «{d["text"]}» betrifft nur {int(m.sum())} Pixel, nicht eingebaut'); continue
         if ch.get('erase'):
             # Objekt entfernen: Maske etwas ausweiten, Zeile für Zeile mit dem Median der übrigen Pixel füllen
             from PIL import ImageFilter
@@ -113,7 +115,7 @@ for lv in cfg:
         b[y0:y1, x0:x1] = reg
         ys, xs = np.nonzero(m)
         n = len(xs)
-        if n < 200:
+        if False:
             print(f'⚠ {lv["id"]}: Unterschied «{d["text"]}» betrifft nur {n} Pixel'); continue
         # Trefferfläche: Kreis um die geänderten Pixel (robust gegen Ausreisser)
         qx0, qx1 = np.percentile(xs, [3, 97]) + x0

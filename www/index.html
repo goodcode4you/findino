@@ -464,15 +464,15 @@ pro:{name:'Eltern',sub:'Experten mit Zeit',n:10,count:20,s:[.66,.98],ops:['color
 
 /* ---------- Geschichte ---------- */
 const STORY=[
-{w:'farm',t:'Die Zauberkamera',i:'Fips hat eine Zauberkamera. Sie macht immer zwei Fotos auf einmal. Doch auf dem zweiten Foto ist etwas anders! Wer war das bloss?',o:'Da kichert etwas! Eine kleine Wolke saust davon. Das ist Wusel, der Wolkenwicht. Wusel hat die Fotos verzaubert.'},
-{w:'farm',t:'Auf dem Bauernhof',i:'Wusel ist zum Bauernhof geflogen. Schnell hinterher! Auch auf diesem Foto hat Wusel gezaubert.',o:'Wusel kitzelt ein Huhn an der Nase. Dann fliegt Wusel weiter, über die Hügel.'},
-{w:'farm',t:'Am Abend',i:'Bald geht die Sonne unter. Fips sieht Wusel hinter der Scheune. Was hat Wusel diesmal verändert?',o:'Platsch! Wusel springt in den Bach und schwimmt bis zum Meer. Fips setzt seine Taucherbrille auf.'},
-{w:'sea',t:'Unter Wasser',i:'Unter Wasser ist alles blau und still. Aber auch hier hat Wusel gezaubert.',o:'Ein freundlicher Fisch blubbert: Wusel ist dort entlang geschwommen!'},
-{w:'sea',t:'Bei den Krabben',i:'Die Krabben sind ganz aufgeregt. Wusel hat bei ihnen allerlei durcheinandergebracht.',o:'Die Krabben klappern fröhlich mit ihren Scheren. Danke, Fips!'},
-{w:'sea',t:'Die grosse Blase',i:'Wusel versteckt sich in einer Luftblase. Die Blase steigt nach oben, immer höher.',o:'Die Blase fliegt bis zu den Sternen! Fips steigt in eine Rakete. Drei, zwei, eins, los!'},
-{w:'space',t:'Im Weltraum',i:'Im Weltraum funkeln tausend Sterne. Wo ist Wusel nur?',o:'Ein Komet saust vorbei und ruft: Ich habe Wusel gesehen, beim Mond!'},
-{w:'space',t:'Das Marsmännchen',i:'Ein kleines Marsmännchen winkt Fips zu. Auch hier war Wusel schon.',o:'Das Marsmännchen zeigt zum Mond. Dort versteckt sich Wusel!'},
-{w:'space',t:'Hinter dem Mond',i:'Da ist Wusel, hinter dem Mond! Findest du die letzten Unterschiede?',o:'Wusel schaut ganz traurig. Wusel wollte gar nicht frech sein. Wusel war nur allein und wollte mitspielen. Jetzt sind Fips und Wusel Freunde. Und du bekommst einen ganz besonderen Sticker!'}
+{p:'k1',w:'farm',t:'Die Zauberkamera',i:'Fips hat eine Zauberkamera. Sie macht immer zwei Fotos auf einmal. Doch auf dem zweiten Foto ist etwas anders! Wer war das bloss?',o:'Da kichert etwas! Eine kleine Wolke saust davon. Das ist Wusel, der Wolkenwicht. Wusel hat die Fotos verzaubert.'},
+{p:'hof1',w:'farm',t:'Auf dem Bauernhof',i:'Wusel ist zum Bauernhof geflogen. Schnell hinterher! Auch auf diesem Foto hat Wusel gezaubert.',o:'Wusel kitzelt ein Huhn an der Nase. Dann fliegt Wusel weiter, über die Hügel.'},
+{p:'k2',w:'farm',t:'Am Abend',i:'Bald geht die Sonne unter. Fips sieht Wusel hinter der Scheune. Was hat Wusel diesmal verändert?',o:'Platsch! Wusel springt in den Bach und schwimmt bis zum Meer. Fips setzt seine Taucherbrille auf.'},
+{p:'meer1',w:'sea',t:'Unter Wasser',i:'Unter Wasser ist alles blau und still. Aber auch hier hat Wusel gezaubert.',o:'Ein freundlicher Fisch blubbert: Wusel ist dort entlang geschwommen!'},
+{p:'k3',w:'sea',t:'Bei den Krabben',i:'Die Krabben sind ganz aufgeregt. Wusel hat bei ihnen allerlei durcheinandergebracht.',o:'Die Krabben klappern fröhlich mit ihren Scheren. Danke, Fips!'},
+{p:'k4',w:'sea',t:'Die grosse Blase',i:'Wusel versteckt sich in einer Luftblase. Die Blase steigt nach oben, immer höher.',o:'Die Blase fliegt bis zu den Sternen! Fips steigt in eine Rakete. Drei, zwei, eins, los!'},
+{p:'all1',w:'space',t:'Im Weltraum',i:'Im Weltraum funkeln tausend Sterne. Wo ist Wusel nur?',o:'Ein Komet saust vorbei und ruft: Ich habe Wusel gesehen, beim Mond!'},
+{p:'k5',w:'space',t:'Das Marsmännchen',i:'Ein kleines Marsmännchen winkt Fips zu. Auch hier war Wusel schon.',o:'Das Marsmännchen zeigt zum Mond. Dort versteckt sich Wusel!'},
+{p:'k6',w:'space',t:'Hinter dem Mond',i:'Da ist Wusel, hinter dem Mond! Findest du die letzten Unterschiede?',o:'Wusel schaut ganz traurig. Wusel wollte gar nicht frech sein. Wusel war nur allein und wollte mitspielen. Jetzt sind Fips und Wusel Freunde. Und du bekommst einen ganz besonderen Sticker!'}
 ];
 
 
@@ -520,7 +520,8 @@ if(!AGES[S.age])S.age='mini';
 
 /* ---------- Gemalte Bildpaare (levels/levels.json) ---------- */
 let PAIRS=[];
-const PAIR_AGE={mini:'Für Mini und Kinder',kids:'Für Mini und Kinder',pro:'Für Profis und Eltern',expert:'Für Profis und Eltern'};
+const pairEasy=p=>(p.ages||[]).some(a=>a==='mini'||a==='kids'),pairHard=p=>(p.ages||[]).some(a=>a==='pro'||a==='expert'||a==='profi');
+const pairFits=p=>(S.age==='mini'||S.age==='kids')?pairEasy(p):pairHard(p);
 fetch('levels/levels.json').then(r=>r.ok?r.json():[]).then(l=>{PAIRS=Array.isArray(l)?l:[];if(screen==='menu')renderMenu()}).catch(()=>{});
 function buildPair(p){
   const k=400/p.w,H=p.h*k;
@@ -681,6 +682,11 @@ const muteIcon=()=>$$('.mute').forEach(b=>{b.innerHTML=`<svg viewBox="0 0 24 24"
 let screen='menu';
 const SCREENS=['menu','story','game','editor'];
 function show(s){screen=s;SCREENS.forEach(k=>$('#'+k).hidden=k!==s);if(s==='menu')renderMenu();if(s==='story')renderStory();window.scrollTo(0,0)}
+function renderPairs(){
+  const list=PAIRS.map((p,i)=>[p,i]).filter(([p])=>pairFits(p));
+  $('#pairSec').hidden=!list.length;
+  $('#pairs').innerHTML=list.map(([p,i])=>`<button class="world" data-pair="${i}"><img src="${p.a}" alt="" loading="lazy"><b>${esc(p.name)}<em>Los!</em></b><small>${p.diffs.length} Unterschiede</small></button>`).join('');
+}
 function renderMenu(){
   $('#ages').innerHTML=Object.entries(AGES).map(([k,a])=>`<button class="age" data-age="${k}" aria-pressed="${S.age===k}" style="--c:${a.c};--d:${a.dot}px"><div class="cb">${rep(a.n,()=>'<i></i>')}</div><b>${a.name}</b><span>${a.sub}</span><span>${a.n} Unterschiede${a.timer?', mit Stoppuhr':''}</span></button>`).join('');
   $$('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
@@ -689,8 +695,7 @@ function renderMenu(){
   $('#storyB').innerHTML=`<div class="art"><div class="fx">${fox()}</div><div class="wu">${wuselSVG()}</div></div><div><b>Fips und die Zauberkamera</b><p>${done>=STORY.length?'Geschafft! Du kannst jedes Kapitel nochmals spielen.':done?`Weiter mit Kapitel ${done+1}: ${STORY[done].t}`:'Eine Geschichte in neun Suchbildern. Wer verzaubert nur Fips\' Fotos?'}</p><div class="prog" aria-label="${done} von ${STORY.length} Kapiteln"><i style="width:${done/STORY.length*100}%"></i></div></div>`;
   $('#worlds').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="world" data-theme="${k}">${sceneSVG(k,build(k,'kids',3).L,'pv'+k)}<b>${t.name}<em>Los!</em></b></button>`).join('');
   $('#mine').innerHTML=`<button class="world newP" id="newPuz">+ Neues Rätsel bauen</button>`+S.mine.map((p,i)=>`<div class="world" style="padding:0"><button class="world" data-mine="${i}" style="width:100%;box-shadow:none">${sceneSVG(p.theme,p.objs.map(o=>({...o,r:0})),'mp'+i)}<b>${esc(p.name)}<em>${Object.keys(p.mods).length} Unterschiede</em></b></button><button class="del" data-del="${i}" aria-label="Rätsel löschen">×</button></div>`).join('');
-  $('#pairSec').hidden=!PAIRS.length;
-  $('#pairs').innerHTML=PAIRS.map((p,i)=>`<button class="world" data-pair="${i}"><img src="${p.a}" alt="" loading="lazy"><b>${esc(p.name)}<em>Los!</em></b><small>${PAIR_AGE[p.ages&&p.ages[0]]||''}</small></button>`).join('');
+  renderPairs();
   $('#albumB').textContent=`Sticker-Album (${S.stickers.length})`;
 }
 function renderStory(){
@@ -701,14 +706,15 @@ function renderStory(){
 /* ---------- Spiel ---------- */
 let st={mode:'free',theme:'farm',seed:1,found:[],who:[],hints:0,wrong:0,t0:0,done:false,act:0,turn:0,coop:false,ch:-1,custom:null},lvl=null;
 const PL=[{c:'#ff3b6b',d:'Rot'},{c:'#2f7de1',d:'Blau'}];
-window.FINDINO={get lvl(){return lvl},get st(){return st}};
+window.FINDINO={get lvl(){return lvl},get st(){return st},go:c=>startGame(c)};
 const pname=i=>(S.names[i]||'').trim()||PL[i].d;
 function startGame(cfg,resume){
   const dr=day();
   if(!resume&&S.set.limit&&dr.n>=S.set.limit&&!dr.u){pauseBox();return}
   const A=AGES[S.age];
   Object.assign(st,{mode:cfg.mode,theme:cfg.theme||'farm',seed:cfg.seed||1,ch:cfg.ch??-1,custom:cfg.custom||null,pi:cfg.pi??-1});
-  lvl=st.mode==='pair'?buildPair(PAIRS[st.pi]):st.custom?buildCustom(st.custom):build(st.theme,S.age,st.seed);
+  const sp=st.mode==='story'&&PAIRS.find(p=>p.id===STORY[st.ch].p);
+  lvl=st.mode==='pair'?buildPair(PAIRS[st.pi]):sp?buildPair(sp):st.custom?buildCustom(st.custom):build(st.theme,S.age,st.seed);
   Object.assign(st,{found:resume?resume.filter(i=>i<lvl.diffs.length):[],who:[],hints:0,wrong:0,t0:performance.now(),done:false,act:performance.now(),turn:0,coop:S.mode==='duo'});
   $('main.stage:not(.one)').classList.toggle('wide',!!lvl.pair);
   $('#wL').innerHTML=lvl.pair?pairSVG(lvl.pair,'l',lvl.H):sceneSVG(st.theme,lvl.L,'l');
@@ -921,7 +927,7 @@ function pauseBox(){
 }
 
 /* ---------- Ereignisse ---------- */
-$('#ages').addEventListener('click',e=>{const b=e.target.closest('[data-age]');if(!b)return;S.age=b.dataset.age;save();$$('.age').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#ages').addEventListener('click',e=>{const b=e.target.closest('[data-age]');if(!b)return;S.age=b.dataset.age;save();$$('.age').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPairs()});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;save();$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#names').hidden=S.mode!=='duo'});
 ['n1','n2'].forEach((id,i)=>$('#'+id).addEventListener('input',e=>{S.names[i]=e.target.value;save()}));
 $('#pairs').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b)return;audioInit();startGame({mode:'pair',pi:+b.dataset.pair})});
@@ -954,7 +960,7 @@ $('#ov').addEventListener('click',e=>{
   else if(a==='menu'){closeBox();show('menu')}
   else if(a==='map'){closeBox();show('story')}
   else if(a==='next'){closeBox();startGame({mode:'free',theme:st.theme,seed:st.seed+1})}
-  else if(a==='nextpair'){closeBox();startGame({mode:'pair',pi:(st.pi+1)%PAIRS.length})}
+  else if(a==='nextpair'){closeBox();const fit=PAIRS.map((p,i)=>i).filter(i=>pairFits(PAIRS[i]));const k=fit.indexOf(st.pi);startGame({mode:'pair',pi:fit.length?fit[(k+1)%fit.length]:st.pi})}
   else if(a==='again'){closeBox();startGame({mode:'custom',theme:st.theme,custom:st.custom})}
   else if(a==='nextch'){closeBox();show('story');storyIntro(st.ch+1)}
   else if(a==='play'){const i=+b.dataset.ch;closeBox();startGame({mode:'story',theme:STORY[i].w,seed:500+i*17,ch:i})}
