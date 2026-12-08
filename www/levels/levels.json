@@ -1763,5 +1763,348 @@
     "op": "color"
    }
   ]
+ },
+ {
+  "id": "all8",
+  "name": "Raumhafen",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/all8_a.jpg",
+  "b": "levels/all8_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 355.0,
+    "y": 230.0,
+    "r": 53.9,
+    "text": "Die gelbe Rakete ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 181.5,
+    "y": 215.5,
+    "r": 127.0,
+    "text": "Die rote Rakete ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 405.8,
+    "y": 374.5,
+    "r": 44.8,
+    "text": "Der Hydrant ist gelb.",
+    "op": "color"
+   },
+   {
+    "x": 591.0,
+    "y": 407.0,
+    "r": 44.8,
+    "text": "Der Feuerlöscher ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 949.5,
+    "y": 69.5,
+    "r": 44.8,
+    "text": "Ein kleiner Planet fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 639.0,
+    "y": 219.9,
+    "r": 71.5,
+    "text": "Der linke Kran ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 1004.5,
+    "y": 486.0,
+    "r": 83.1,
+    "text": "Das Dach vom Imbisswagen ist blau gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 536.0,
+    "y": 468.0,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 200.5,
+    "y": 629.8,
+    "r": 44.8,
+    "text": "Ein Männchen unten links ist lila.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "meer7",
+  "name": "Polarmeer",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/meer7_a.jpg",
+  "b": "levels/meer7_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 1071.0,
+    "y": 229.5,
+    "r": 73.7,
+    "text": "Das Boot ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 425.0,
+    "y": 590.5,
+    "r": 67.1,
+    "text": "Der Fisch ist gelb.",
+    "op": "color"
+   },
+   {
+    "x": 922.5,
+    "y": 658.5,
+    "r": 49.0,
+    "text": "Der Seestern ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 890.0,
+    "y": 92.5,
+    "r": 128.7,
+    "text": "Die Wolke fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 630.5,
+    "y": 449.0,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 214.5,
+    "y": 503.0,
+    "r": 130.4,
+    "text": "Die Robbe ist braun.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "hof4",
+  "name": "Bauernhof-Fest",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/hof4_a.jpg",
+  "b": "levels/hof4_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 389.5,
+    "y": 340.0,
+    "r": 79.8,
+    "text": "Der Traktor ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 856.0,
+    "y": 454.5,
+    "r": 54.4,
+    "text": "Das Schwein ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 544.0,
+    "y": 448.5,
+    "r": 44.8,
+    "text": "Die Schubkarre ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 480.0,
+    "y": 70.0,
+    "r": 44.8,
+    "text": "Der Mond ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 92.5,
+    "y": 320.0,
+    "r": 44.8,
+    "text": "Ein Ballon ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 522.7,
+    "y": 537.5,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 1032.5,
+    "y": 441.5,
+    "r": 76.4,
+    "text": "Das Pferd ist grau.",
+    "op": "color"
+   },
+   {
+    "x": 1057.0,
+    "y": 350.5,
+    "r": 44.8,
+    "text": "Die Trommel ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 556.5,
+    "y": 688.5,
+    "r": 44.8,
+    "text": "Der Apfel am Boden ist grün.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "all9",
+  "name": "Roboter-Freund",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/all9_a.jpg",
+  "b": "levels/all9_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 700.0,
+    "y": 250.5,
+    "r": 44.8,
+    "text": "Der Ball ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 843.5,
+    "y": 122.5,
+    "r": 68.8,
+    "text": "Der lila Planet ist orange.",
+    "op": "color"
+   },
+   {
+    "x": 163.5,
+    "y": 333.5,
+    "r": 116.0,
+    "text": "Die Rakete ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 396.0,
+    "y": 92.0,
+    "r": 44.8,
+    "text": "Der Mond ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 1107.5,
+    "y": 157.0,
+    "r": 52.3,
+    "text": "Die Ufo-Kuppel ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 497.0,
+    "y": 260.5,
+    "r": 48.4,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   }
+  ]
+ },
+ {
+  "id": "meer8",
+  "name": "Korallen-Dorf",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/meer8_a.jpg",
+  "b": "levels/meer8_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 576.0,
+    "y": 195.5,
+    "r": 44.8,
+    "text": "Die Clownfische sind blau.",
+    "op": "color"
+   },
+   {
+    "x": 492.0,
+    "y": 182.0,
+    "r": 44.8,
+    "text": "Eine Qualle fehlt.",
+    "op": "remove"
+   },
+   {
+    "x": 214.5,
+    "y": 423.5,
+    "r": 115.0,
+    "text": "Das Marktdach ist grün gestreift.",
+    "op": "color"
+   },
+   {
+    "x": 1087.0,
+    "y": 448.0,
+    "r": 61.6,
+    "text": "Der Oktopus-Koch ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 842.0,
+    "y": 449.0,
+    "r": 83.6,
+    "text": "Die Schildkröte ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 614.5,
+    "y": 662.5,
+    "r": 44.8,
+    "text": "Die Krabbe unten ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 503.1,
+    "y": 425.0,
+    "r": 47.3,
+    "text": "Das Seepferdchen ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 525.8,
+    "y": 545.5,
+    "r": 44.8,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 631.0,
+    "y": 481.2,
+    "r": 44.8,
+    "text": "Der gelbe Fisch auf dem Velo ist blau.",
+    "op": "color"
+   }
+  ]
  }
 ]
