@@ -63,6 +63,7 @@ for lv in cfg:
         sel = d.get('select', {})
         m = np.ones(h.shape, bool)
         if 'hue' in sel: m &= in_hue(h, *sel['hue'])
+        if 'notHue' in sel: m &= ~(in_hue(h, *sel['notHue']) & (s > 0.15))
         m &= (s >= sel.get('minSat', 0)) & (s <= sel.get('maxSat', 1))
         m &= (v >= sel.get('minVal', 0)) & (v <= sel.get('maxVal', 1))
         ch = d['change']
@@ -70,22 +71,34 @@ for lv in cfg:
             # Objekt entfernen: Maske etwas ausweiten, Zeile für Zeile mit dem Median der übrigen Pixel füllen
             from PIL import ImageFilter
             mm = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(ch.get('grow', 5)))) > 0
-            if 'refHue' in ch:  # Kanten anderer Objekte (Dach, Blätter) schützen
+            if 'refHue' in ch and ch.get('protect', True):  # Kanten anderer Objekte (Dach, Blätter) schützen
                 mm &= ~((s > 0.25) & ~in_hue(h, *ch['refHue'])) & (v > 0.5)
             ok = ~mm
             if 'refHue' in ch: ok &= in_hue(h, *ch['refHue']) & (s > 0.15)
-            src = reg.copy()
-            for yy in range(reg.shape[0]):
-                if not mm[yy].any(): continue
-                k = 0
-                while True:
-                    lo, hi = max(0, yy - k), min(reg.shape[0], yy + k + 1)
-                    keep = ok[lo:hi]
-                    if keep.sum() > 12 or k > reg.shape[0]: break
-                    k += 2
-                reg[yy, mm[yy]] = np.median(src[lo:hi][keep], axis=0)
-            reg = np.asarray(Image.fromarray((reg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0))).astype(np.float64) / 255 if False else reg
-            b[y0:y1, x0:x1] = reg
+            if ch.get('fill') == 'rows':  # Zeilenweise mit Median passender Nachbarpixel (gut bei gleichmässigem Himmel)
+                src = reg.copy()
+                for yy in range(reg.shape[0]):
+                    if not mm[yy].any(): continue
+                    k = 0
+                    while True:
+                        lo, hi = max(0, yy - k), min(reg.shape[0], yy + k + 1)
+                        keep = ok[lo:hi]
+                        if keep.sum() > 12 or k > reg.shape[0]: break
+                        k += 2
+                    reg[yy, mm[yy]] = np.median(src[lo:hi][keep], axis=0)
+                b[y0:y1, x0:x1] = reg
+            else:
+              # glatt aus der Umgebung auffüllen (Telea-Inpainting)
+              import cv2
+              pad = 12
+              Y0, Y1, X0, X1 = max(0, y0 - pad), min(H, y1 + pad), max(0, x0 - pad), min(W, x1 + pad)
+              big = (b[Y0:Y1, X0:X1] * 255).round().astype(np.uint8)
+              bm = np.zeros(big.shape[:2], np.uint8); bm[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = mm * 255
+              out = cv2.inpaint(big[..., ::-1].copy(), bm, 9, cv2.INPAINT_TELEA)[..., ::-1]
+              out = cv2.GaussianBlur(out, (0, 0), 2.2)
+              big[bm > 0] = out[bm > 0]
+              b[Y0:Y1, X0:X1] = big.astype(np.float64) / 255
+              reg = b[y0:y1, x0:x1]
             m = mm
             ys, xs = np.nonzero(m); n = len(xs)
             qx0, qx1 = np.percentile(xs, [3, 97]) + x0; qy0, qy1 = np.percentile(ys, [3, 97]) + y0

@@ -104,7 +104,8 @@
      "refHue": [
       185,
       235
-     ]
+     ],
+     "fill": "rows"
     },
     "text": "Eine Wolke fehlt."
    },
@@ -232,7 +233,8 @@
      "refHue": [
       185,
       235
-     ]
+     ],
+     "fill": "rows"
     },
     "text": "Eine Wolke fehlt."
    },
@@ -313,6 +315,260 @@
      "hue": 225
     },
     "text": "Die Balkonblumen sind blau."
+   }
+  ]
+ },
+ {
+  "id": "meer1",
+  "name": "Unterwasser",
+  "file": "tools/quelle/meer_einfach.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     975,
+     232,
+     1190,
+     425
+    ],
+    "select": {
+     "hue": [
+      315,
+      358
+     ],
+     "minSat": 0.22,
+     "minVal": 0.5
+    },
+    "change": {
+     "hue": 265
+    },
+    "text": "Der Oktopus ist lila."
+   },
+   {
+    "box": [
+     108,
+     388,
+     368,
+     548
+    ],
+    "select": {
+     "hue": [
+      62,
+      140
+     ],
+     "minSat": 0.22
+    },
+    "change": {
+     "hue": 200
+    },
+    "text": "Die Schildkröte ist blau."
+   },
+   {
+    "box": [
+     326,
+     478,
+     498,
+     642
+    ],
+    "select": {
+     "hue": [
+      340,
+      25
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 125
+    },
+    "text": "Die Krabbe ist grün."
+   },
+   {
+    "box": [
+     962,
+     492,
+     1102,
+     602
+    ],
+    "select": {
+     "hue": [
+      3,
+      35
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 285
+    },
+    "text": "Der Seestern ist lila."
+   },
+   {
+    "box": [
+     870,
+     188,
+     948,
+     318
+    ],
+    "select": {
+     "hue": [
+      33,
+      62
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 330
+    },
+    "text": "Das Seepferdchen ist rosa."
+   },
+   {
+    "box": [
+     366,
+     210,
+     446,
+     264
+    ],
+    "select": {
+     "notHue": [
+      168,
+      220
+     ]
+    },
+    "change": {
+     "erase": true,
+     "grow": 7,
+     "refHue": [
+      168,
+      220
+     ],
+     "protect": false
+    },
+    "text": "Ein Clownfisch fehlt."
+   }
+  ]
+ },
+ {
+  "id": "all1",
+  "name": "Weltraum",
+  "file": "tools/quelle/weltraum_einfach.png",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "box": [
+     978,
+     362,
+     1168,
+     548
+    ],
+    "select": {
+     "hue": [
+      345,
+      25
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 210
+    },
+    "text": "Der Planet ist blau."
+   },
+   {
+    "box": [
+     248,
+     418,
+     422,
+     662
+    ],
+    "select": {
+     "hue": [
+      60,
+      140
+     ],
+     "minSat": 0.25
+    },
+    "change": {
+     "hue": 300
+    },
+    "text": "Das Männchen ist rosa."
+   },
+   {
+    "box": [
+     322,
+     88,
+     552,
+     312
+    ],
+    "select": {
+     "hue": [
+      345,
+      12
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Rakete ist blau."
+   },
+   {
+    "box": [
+     852,
+     218,
+     992,
+     362
+    ],
+    "select": {
+     "hue": [
+      35,
+      65
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 322
+    },
+    "text": "Der Stern ist rosa."
+   },
+   {
+    "box": [
+     568,
+     208,
+     692,
+     302
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     92,
+     446,
+     190,
+     530
+    ],
+    "select": {
+     "maxSat": 0.35,
+     "minVal": 0.36
+    },
+    "change": {
+     "erase": true,
+     "grow": 9
+    },
+    "text": "Ein Stein fehlt."
    }
   ]
  }

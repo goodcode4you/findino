@@ -131,5 +131,117 @@
     "op": "color"
    }
   ]
+ },
+ {
+  "id": "meer1",
+  "name": "Unterwasser",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/meer1_a.jpg",
+  "b": "levels/meer1_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 1086.0,
+    "y": 338.0,
+    "r": 88.0,
+    "text": "Der Oktopus ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 238.0,
+    "y": 466.5,
+    "r": 117.7,
+    "text": "Die Schildkröte ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 413.5,
+    "y": 557.5,
+    "r": 76.4,
+    "text": "Die Krabbe ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 1030.8,
+    "y": 548.0,
+    "r": 58.1,
+    "text": "Der Seestern ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 910.5,
+    "y": 254.0,
+    "r": 60.5,
+    "text": "Das Seepferdchen ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 403.5,
+    "y": 238.5,
+    "r": 44.8,
+    "text": "Ein Clownfisch fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "all1",
+  "name": "Weltraum",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/all1_a.jpg",
+  "b": "levels/all1_b.jpg",
+  "ages": [
+   "mini",
+   "kids"
+  ],
+  "diffs": [
+   {
+    "x": 1070.5,
+    "y": 454.5,
+    "r": 85.2,
+    "text": "Der Planet ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 330.6,
+    "y": 546.5,
+    "r": 96.3,
+    "text": "Das Männchen ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 440.0,
+    "y": 193.5,
+    "r": 105.6,
+    "text": "Die Rakete ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 919.5,
+    "y": 286.0,
+    "r": 52.3,
+    "text": "Der Stern ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 637.7,
+    "y": 256.5,
+    "r": 48.7,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 139.0,
+    "y": 491.0,
+    "r": 44.8,
+    "text": "Ein Stein fehlt.",
+    "op": "remove"
+   }
+  ]
  }
 ]
