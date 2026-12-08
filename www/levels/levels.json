@@ -243,5 +243,159 @@
     "op": "remove"
    }
   ]
+ },
+ {
+  "id": "all2",
+  "name": "Mondstation",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/all2_a.jpg",
+  "b": "levels/all2_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 79.0,
+    "y": 146.5,
+    "r": 44.8,
+    "text": "Der kleine Planet ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 535.5,
+    "y": 467.0,
+    "r": 44.8,
+    "text": "Fips' Mütze ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 234.0,
+    "y": 122.1,
+    "r": 62.8,
+    "text": "Die Rakete hat blaue Spitzen.",
+    "op": "color"
+   },
+   {
+    "x": 198.1,
+    "y": 351.5,
+    "r": 44.8,
+    "text": "Die Fahne ist rot.",
+    "op": "color"
+   },
+   {
+    "x": 382.0,
+    "y": 648.0,
+    "r": 44.8,
+    "text": "Die Werkzeugkiste ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 336.0,
+    "y": 446.5,
+    "r": 44.8,
+    "text": "Der Feuerlöscher ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 1031.9,
+    "y": 216.5,
+    "r": 44.8,
+    "text": "Der Windsack ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 80.0,
+    "y": 634.5,
+    "r": 44.8,
+    "text": "Ein Kristall ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 734.0,
+    "y": 78.0,
+    "r": 118.8,
+    "text": "Der Komet fehlt.",
+    "op": "remove"
+   }
+  ]
+ },
+ {
+  "id": "meer2",
+  "name": "Korallenriff",
+  "w": 1280,
+  "h": 720,
+  "a": "levels/meer2_a.jpg",
+  "b": "levels/meer2_b.jpg",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "x": 585.5,
+    "y": 252.5,
+    "r": 52.3,
+    "text": "Fips' Mütze ist grün.",
+    "op": "color"
+   },
+   {
+    "x": 124.5,
+    "y": 397.0,
+    "r": 44.8,
+    "text": "Ein Clownfisch ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 883.0,
+    "y": 335.5,
+    "r": 75.4,
+    "text": "Das Seepferdchen ist rosa.",
+    "op": "color"
+   },
+   {
+    "x": 984.0,
+    "y": 65.8,
+    "r": 60.5,
+    "text": "Die Qualle ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 443.5,
+    "y": 651.5,
+    "r": 85.2,
+    "text": "Der Seestern ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 1184.0,
+    "y": 467.5,
+    "r": 44.8,
+    "text": "Die Krone ist silbern.",
+    "op": "color"
+   },
+   {
+    "x": 847.0,
+    "y": 560.9,
+    "r": 100.1,
+    "text": "Die Krabbe ist lila.",
+    "op": "color"
+   },
+   {
+    "x": 215.0,
+    "y": 132.5,
+    "r": 177.1,
+    "text": "Die Schildkröte ist blau.",
+    "op": "color"
+   },
+   {
+    "x": 1146.0,
+    "y": 232.5,
+    "r": 135.3,
+    "text": "Der Tintenfisch ist rosa.",
+    "op": "color"
+   }
+  ]
  }
 ]

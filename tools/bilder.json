@@ -571,5 +571,374 @@
     "text": "Ein Stein fehlt."
    }
   ]
+ },
+ {
+  "id": "all2",
+  "name": "Mondstation",
+  "file": "tools/quelle/weltraum_detail.png",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "box": [
+     32,
+     118,
+     132,
+     172
+    ],
+    "select": {
+     "hue": [
+      15,
+      45
+     ],
+     "minSat": 0.3
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Der kleine Planet ist grün."
+   },
+   {
+    "box": [
+     498,
+     438,
+     578,
+     497
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 195
+    },
+    "text": "Fips' Mütze ist blau."
+   },
+   {
+    "box": [
+     195,
+     55,
+     278,
+     195
+    ],
+    "select": {
+     "hue": [
+      345,
+      14
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Rakete hat blaue Spitzen."
+   },
+   {
+    "box": [
+     184,
+     332,
+     234,
+     372
+    ],
+    "select": {
+     "hue": [
+      200,
+      255
+     ],
+     "minSat": 0.35
+    },
+    "change": {
+     "hue": 358
+    },
+    "text": "Die Fahne ist rot."
+   },
+   {
+    "box": [
+     333,
+     603,
+     432,
+     692
+    ],
+    "select": {
+     "hue": [
+      345,
+      15
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Die Werkzeugkiste ist blau."
+   },
+   {
+    "box": [
+     322,
+     412,
+     352,
+     472
+    ],
+    "select": {
+     "hue": [
+      345,
+      15
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 120
+    },
+    "text": "Der Feuerlöscher ist grün."
+   },
+   {
+    "box": [
+     1000,
+     202,
+     1058,
+     232
+    ],
+    "select": {
+     "hue": [
+      350,
+      30
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "hue": 210
+    },
+    "text": "Der Windsack ist blau."
+   },
+   {
+    "box": [
+     52,
+     592,
+     132,
+     682
+    ],
+    "select": {
+     "hue": [
+      250,
+      320
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 140
+    },
+    "text": "Ein Kristall ist grün."
+   },
+   {
+    "box": [
+     612,
+     8,
+     850,
+     148
+    ],
+    "select": {
+     "notHue": [
+      195,
+      255
+     ],
+     "minVal": 0.26
+    },
+    "change": {
+     "erase": true,
+     "grow": 17
+    },
+    "text": "Der Komet fehlt."
+   }
+  ]
+ },
+ {
+  "id": "meer2",
+  "name": "Korallenriff",
+  "file": "tools/quelle/meer.png",
+  "ages": [
+   "pro",
+   "expert"
+  ],
+  "diffs": [
+   {
+    "box": [
+     522,
+     198,
+     652,
+     306
+    ],
+    "select": {
+     "hue": [
+      300,
+      356
+     ],
+     "minSat": 0.2
+    },
+    "change": {
+     "hue": 140
+    },
+    "text": "Fips' Mütze ist grün."
+   },
+   {
+    "box": [
+     84,
+     368,
+     170,
+     422
+    ],
+    "select": {
+     "hue": [
+      5,
+      35
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 280
+    },
+    "text": "Ein Clownfisch ist lila."
+   },
+   {
+    "box": [
+     832,
+     252,
+     922,
+     416
+    ],
+    "select": {
+     "hue": [
+      28,
+      55
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 330
+    },
+    "text": "Das Seepferdchen ist rosa."
+   },
+   {
+    "box": [
+     918,
+     4,
+     1122,
+     242
+    ],
+    "select": {
+     "hue": [
+      270,
+      345
+     ],
+     "minSat": 0.1,
+     "minVal": 0.6
+    },
+    "change": {
+     "hue": 190
+    },
+    "text": "Die Qualle ist blau."
+   },
+   {
+    "box": [
+     358,
+     593,
+     532,
+     702
+    ],
+    "select": {
+     "hue": [
+      10,
+      40
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 215
+    },
+    "text": "Der Seestern ist blau."
+   },
+   {
+    "box": [
+     1140,
+     418,
+     1232,
+     507
+    ],
+    "select": {
+     "hue": [
+      35,
+      62
+     ],
+     "minSat": 0.4
+    },
+    "change": {
+     "sat": 0.05,
+     "valMul": 1.08
+    },
+    "text": "Die Krone ist silbern."
+   },
+   {
+    "box": [
+     738,
+     493,
+     957,
+     637
+    ],
+    "select": {
+     "hue": [
+      350,
+      22
+     ],
+     "minSat": 0.5
+    },
+    "change": {
+     "hue": 275
+    },
+    "text": "Die Krabbe ist lila."
+   },
+   {
+    "box": [
+     18,
+     38,
+     398,
+     226
+    ],
+    "select": {
+     "hue": [
+      42,
+      100
+     ],
+     "minSat": 0.18,
+     "minVal": 0.35
+    },
+    "change": {
+     "hue": 200,
+     "satMul": 1.4
+    },
+    "text": "Die Schildkröte ist blau."
+   },
+   {
+    "box": [
+     985,
+     98,
+     1280,
+     360
+    ],
+    "select": {
+     "hue": [
+      8,
+      35
+     ],
+     "minSat": 0.45
+    },
+    "change": {
+     "hue": 335
+    },
+    "text": "Der Tintenfisch ist rosa."
+   }
+  ]
  }
 ]
