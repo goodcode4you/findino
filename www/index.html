@@ -85,8 +85,8 @@ h1{font-size:46px!important;text-shadow:3px 3px 0 var(--line)!important}
 h2{font-size:21px;margin:14px 0 8px}
 .ages{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .age{padding-bottom:6px;border-radius:16px}
-.age .cb{height:24px;padding:0 8px;gap:3px}
-.age .cb i{width:7px;height:7px;border-width:2px}
+.age .cb{height:24px;padding:0 6px;gap:2px;flex-wrap:nowrap;overflow:hidden}
+.age .cb i{flex:none;width:6px;height:6px;border-width:1.5px}
 .age b{font-size:19px;padding:4px 8px 0}
 .age span{font-size:12px;padding:0 8px;line-height:1.2}
 .age span+span{display:none}
@@ -130,8 +130,10 @@ h2{font-size:21px;margin:14px 0 8px}
   <div class="worlds" id="worlds"></div>
   <h2>Die Geschichte</h2>
   <button class="storyB" id="storyB"></button>
+  <section hidden>
   <h2>Eigene Rätsel</h2>
   <div class="worlds" id="mine"></div>
+  </section>
   <p class="note">Prototyp: Jedes Suchbild im freien Spiel wird neu zusammengesetzt, es gibt also unendlich viele Runden.</p>
 </div>
 
@@ -156,19 +158,19 @@ h2{font-size:21px;margin:14px 0 8px}
 
 <style>
 .game{height:100%;display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;gap:10px;padding:10px max(2vw,12px);flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(2vw,12px);flex-wrap:nowrap}
 .ib{position:relative;width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--sh)}
 .ib svg{width:24px;height:24px}
 .ib:disabled{opacity:.45}
 .badge{position:absolute;top:-4px;right:-4px;background:var(--mk);color:#fff;font-size:13px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center}
 .badge:empty{display:none}
 .lbl{line-height:1.1}.lbl b{display:block;font-size:19px}.lbl span{font-size:14px;opacity:.8}
-.dots{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);opacity:.35;transition:.2s}
+.dots{flex:1;display:flex;flex-wrap:nowrap;justify-content:center;gap:5px;min-width:0}
+.dots i{flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);opacity:.35;transition:.2s}
 .dots i.on{background:var(--c,var(--mk));border-color:var(--c,var(--mk));opacity:1;transform:scale(1.15)}
 .turn{background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;white-space:nowrap}
 .timer{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stage{flex:1;min-height:0;display:flex;gap:14px;justify-content:center;align-items:center;padding:4px 12px}
+.stage{flex:1;min-height:0;display:flex;gap:14px;justify-content:center;align-items:center;padding:4px 12px;container-type:size}
 .frame{background:#fff;padding:6px;border-radius:20px;box-shadow:0 6px 0 var(--sh);width:min(calc((100vw - 64px)/2),calc((100vh - 180px)*4/3));width:min(calc((100vw - 64px)/2),calc((100dvh - 180px)*4/3))}
 .scene{display:block;width:100%;height:auto;border-radius:14px;touch-action:manipulation;cursor:crosshair;user-select:none}
 .foxbar{display:flex;align-items:center;gap:10px;padding:6px max(2vw,12px) 12px}
@@ -176,6 +178,10 @@ h2{font-size:21px;margin:14px 0 8px}
 .bub{flex:1;margin:0;background:var(--card);border-radius:18px;padding:8px 14px;font-weight:700;min-height:44px;display:flex;align-items:center;box-shadow:0 4px 0 var(--sh)}
 @media (max-aspect-ratio:1/1){.stage{flex-direction:column;gap:10px}.frame{width:min(calc(100vw - 28px),calc((100vh - 200px)/2*4/3));width:min(calc(100vw - 28px),calc((100dvh - 200px)/2*4/3))}}
 @media (max-width:560px){.lbl{display:none}.dots i{width:16px;height:16px}.foxbar .fx{width:44px}.bub{font-size:15px;line-height:1.25}.foxbar .pill{padding:6px 12px;font-size:15px}}
+
+.stage .frame{width:min(calc((100cqw - 40px)/2),calc((100cqh - 24px)*4/3 + 24px))!important}
+@media (max-aspect-ratio:1/1){.stage .frame{width:min(calc(100cqw - 8px),calc(((100cqh - 34px)/2 - 24px)*4/3 + 24px))!important}}
+@media (max-width:560px){.dots{gap:3px}.dots i{width:11px;height:11px;border-width:2px}.bar{gap:6px;padding:8px 10px}.ib{width:42px;height:42px}.timer{font-size:17px}}
 .mk{fill:none;stroke-width:4;transform-box:fill-box;transform-origin:center}
 .mkw{fill:none;stroke:#fff;stroke-width:9;transform-box:fill-box;transform-origin:center}
 .new{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
@@ -202,7 +208,7 @@ h2{font-size:21px;margin:14px 0 8px}
   <footer class="foxbar">
     <div class="fx barFox"></div>
     <p class="bub" id="bub" aria-live="polite"></p>
-    <button class="pill" id="newB">Neues Bild</button>
+    <button class="ib" id="newB" aria-label="Neues Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
   </footer>
 </div>
 
@@ -446,7 +452,7 @@ const AGES={
 mini:{name:'Mini',sub:'3 bis 5 Jahre',n:3,count:6,s:[1.55,1.85],ops:['remove','color'],minR:38,auto:12,hints:Infinity,timer:0,c:'#ff8a3d',dot:18,talk:1,start:'Schau genau! Auf einem Bild sind drei Sachen anders. Tipp sie an!'},
 kids:{name:'Kinder',sub:'6 bis 8 Jahre',n:5,count:10,s:[1.05,1.4],ops:['remove','color','flip','size','detail'],minR:26,auto:20,hints:Infinity,timer:0,c:'#2fae62',dot:14,talk:1,start:'Findest du die fünf Unterschiede?'},
 profi:{name:'Profis',sub:'9 bis 12 Jahre',n:7,count:16,s:[.8,1.12],ops:['remove','color','colorSubtle','flip','size','detail','rotate'],minR:20,auto:0,hints:3,timer:0,c:'#2f7de1',dot:11,talk:0,start:'Sieben Unterschiede haben sich versteckt. Viel Glück!'},
-pro:{name:'Eltern',sub:'Experten mit Zeit',n:10,count:24,s:[.55,.88],ops:['colorSubtle','detail','sizeSubtle','rotate','remove','flip'],minR:16,auto:0,hints:2,timer:1,c:'#8b5cf6',dot:9,talk:0,start:'Zehn knifflige Unterschiede. Die Zeit läuft!'}
+pro:{name:'Eltern',sub:'Experten mit Zeit',n:10,count:20,s:[.66,.98],ops:['colorSubtle','detail','size','rotate','remove','flip'],minR:18,auto:0,hints:2,timer:1,c:'#8b5cf6',dot:9,talk:0,start:'Zehn knifflige Unterschiede. Die Zeit läuft!'}
 };
 
 /* ---------- Geschichte ---------- */
@@ -525,7 +531,7 @@ function build(theme,age,seed){
   for(const i of idx){
     if(diffs.length>=A.n)break;
     const o=objs[i],ty=T[o.t];
-    const ops=A.ops.filter(op=>op==='flip'?ty.a:op==='detail'?ty.d[1]>ty.d[0]:true);
+    const ops=A.ops.filter(op=>op==='flip'?ty.a:op==='detail'?ty.d[1]>ty.d[0]:op==='size'?o.R>=20:true);
     const op=pick(ops),m=(r()<.5?L:Rt)[i];
     applyOp(m,o,op,r);
     diffs.push({x:o.x,y:o.y,r:Math.max(o.R*1.1,A.minR),op,t:o.t});
@@ -538,7 +544,7 @@ function applyOp(m,o,op,r){
   else if(op==='color'){m.h=o.h+120+r()*120;m.sa=Math.max(o.sa,70);m.l=Math.min(Math.max(o.l,45),62)}
   else if(op==='colorSubtle'){if(o.sa<45||o.l>85)m.l=o.l-18;else m.h=o.h+(r()<.5?-1:1)*(32+r()*14)}
   else if(op==='flip')m.f=!o.f;
-  else if(op==='size')m.s=o.s*(r()<.5?1.4:.65);
+  else if(op==='size')m.s=o.s*(r()<.5?1.55:.6);
   else if(op==='big')m.s=o.s*1.4;
   else if(op==='sizeSubtle')m.s=o.s*(r()<.5?1.25:.78);
   else if(op==='rotate')m.r=(r()<.5?-1:1)*(25+r()*15);
